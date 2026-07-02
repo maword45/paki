@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sidebar-w: 256px;
+  }
+
+  * {
+    @apply border-surface-600;
+  }
+
+  body {
+    @apply bg-surface-900 text-slate-100 font-sans antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-500 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-600;
+  }
+}
+
+@layer components {
+  /* ── Cards ────────────────────────────────────── */
+  .card {
+    @apply bg-surface-800 border border-surface-600 rounded-xl p-5 shadow-lg;
+  }
+  .card-sm {
+    @apply bg-surface-800 border border-surface-600 rounded-lg p-4;
+  }
+
+  /* ── Buttons ──────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-brand-500 hover:bg-brand-600 active:bg-brand-700
+           text-white font-medium text-sm
+           transition-all duration-150 shadow-md shadow-brand-900/30
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-surface-800;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-transparent hover:bg-surface-700 active:bg-surface-600
+           text-slate-300 hover:text-slate-100 font-medium text-sm
+           transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-surface-500;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-red-600/20 hover:bg-red-600/30 border border-red-600/40
+           text-red-400 font-medium text-sm
+           transition-all duration-150;
+  }
+
+  /* ── Badges ───────────────────────────────────── */
+  .badge-available {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           bg-brand-500/15 text-brand-400 text-xs font-semibold;
+  }
+  .badge-occupied {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           bg-red-500/15 text-red-400 text-xs font-semibold;
+  }
+  .badge-reserved {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           bg-amber-500/15 text-amber-400 text-xs font-semibold;
+  }
+
+  /* ── Inputs ───────────────────────────────────── */
+  .input {
+    @apply w-full px-3 py-2 rounded-lg
+           bg-surface-700 border border-surface-500
+           text-slate-100 placeholder-slate-500 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-xl
+           text-slate-400 hover:text-slate-100 hover:bg-surface-700
+           font-medium text-sm transition-all duration-150 cursor-pointer;
+  }
+  .nav-item-active {
+    @apply flex items-center gap-3 px-3 py-2 rounded-xl
+           text-brand-500 bg-brand-500/10 border border-brand-500/20
+           font-semibold text-sm;
+  }
+
+  /* ── Status dot ───────────────────────────────── */
+  .dot-green  { @apply w-2 h-2 rounded-full bg-brand-400 shadow-[0_0_6px_2px_theme(colors.brand.400/30)]; }
+  .dot-red    { @apply w-2 h-2 rounded-full bg-red-400 shadow-[0_0_6px_2px_theme(colors.red.400/30)]; }
+  .dot-amber  { @apply w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_6px_2px_theme(colors.amber.400/30)]; }
+  .dot-gray   { @apply w-2 h-2 rounded-full bg-slate-500; }
+
+  /* ── Stat card ─────────────────────────────────── */
+  .stat-card {
+    @apply card flex flex-col gap-1;
+  }
+  .stat-value {
+    @apply text-3xl font-bold text-slate-100 tabular-nums;
+  }
+  .stat-label {
+    @apply text-xs text-slate-500 uppercase tracking-widest font-medium;
+  }
+  .stat-change-up   { @apply text-xs text-brand-400 font-medium; }
+  .stat-change-down { @apply text-xs text-red-400 font-medium; }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-400 to-brand-300 bg-clip-text text-transparent;
+  }
+  .glow-brand {
+    box-shadow: 0 0 20px 0 theme(colors.brand.500 / 20%);
+  }
+}

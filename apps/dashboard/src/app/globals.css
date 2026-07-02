@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sidebar-w: 256px;
+  }
+
+  * {
+    @apply border-surface-600;
+  }
+
+  body {
+    @apply bg-surface-900 text-slate-100 font-sans antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-500 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-600;
+  }
+}
+
+@layer components {
+  /* ── Typography Presets ────────────────────────── */
+  .headline-xl {
+    @apply font-headline text-[48px] font-bold tracking-[-0.02em] leading-[56px];
+  }
+  .headline-lg {
+    @apply font-headline text-[32px] font-semibold tracking-[-0.01em] leading-[40px];
+  }
+  .headline-md {
+    @apply font-headline text-[20px] font-semibold leading-[28px];
+  }
+  .body-lg {
+    @apply font-sans text-[18px] font-normal leading-[28px];
+  }
+  .body-md {
+    @apply font-sans text-[16px] font-normal leading-[24px];
+  }
+  .body-sm {
+    @apply font-sans text-[14px] font-normal leading-[20px];
+  }
+  .label-caps {
+    @apply font-mono text-[12px] font-semibold tracking-[0.05em] uppercase leading-[16px];
+  }
+  .mono-data {
+    @apply font-mono text-[14px] font-medium leading-[20px];
+  }
+
+  /* ── Cards ────────────────────────────────────── */
+  .card {
+    @apply bg-surface-800 border border-surface-600 rounded-[8px] p-5;
+  }
+  .card-sm {
+    @apply bg-surface-800 border border-surface-600 rounded-[8px] p-4;
+  }
+
+  /* ── Buttons ──────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-[4px]
+           bg-brand-400 hover:bg-brand-300 active:bg-brand-500
+           text-white font-semibold text-sm
+           transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-brand-400/50 focus:ring-offset-2 focus:ring-offset-surface-800;
+  }
+  .btn-admin {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-[4px]
+           bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700
+           text-white font-semibold text-sm
+           transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:ring-offset-2 focus:ring-offset-surface-800;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-[4px]
+           bg-transparent hover:bg-surface-700 active:bg-surface-600
+           text-slate-300 hover:text-slate-100 font-medium text-sm
+           transition-all duration-150 border border-surface-600
+           focus:outline-none focus:ring-2 focus:ring-surface-500;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-[4px]
+           bg-red-600/10 hover:bg-red-600/20 border border-red-600/35
+           text-red-600 font-medium text-sm
+           transition-all duration-150;
+  }
+
+  /* ── Badges ───────────────────────────────────── */
+  .badge-available {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px]
+           bg-brand-400/10 text-brand-400 text-xs font-semibold border border-brand-400/20;
+  }
+  .badge-occupied {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px]
+           bg-red-500/10 text-red-500 text-xs font-semibold border border-red-500/20;
+  }
+  .badge-reserved {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px]
+           bg-amber-500/10 text-amber-500 text-xs font-semibold border border-amber-500/20;
+  }
+
+  /* ── Inputs ───────────────────────────────────── */
+  .input {
+    @apply w-full px-3 py-2 rounded-[4px]
+           bg-surface-800 border border-surface-600
+           text-slate-100 placeholder-slate-400 text-sm
+           focus:outline-none focus:ring-2 focus:ring-slate-100 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-[4px]
+           text-slate-300 hover:text-slate-100 hover:bg-surface-700
+           font-medium text-sm transition-all duration-150 cursor-pointer;
+  }
+  .nav-item-active {
+    @apply flex items-center gap-3 px-3 py-2 rounded-[4px]
+           text-brand-500 bg-brand-400/10 border border-brand-400/20
+           font-semibold text-sm;
+  }
+
+  /* ── Status dot ───────────────────────────────── */
+  .dot-green  { @apply w-2 h-2 rounded-full bg-brand-400; }
+  .dot-red    { @apply w-2 h-2 rounded-full bg-red-400; }
+  .dot-amber  { @apply w-2 h-2 rounded-full bg-amber-400; }
+  .dot-gray   { @apply w-2 h-2 rounded-full bg-slate-500; }
+
+  /* ── Stat card ─────────────────────────────────── */
+  .stat-card {
+    @apply card flex flex-col gap-1;
+  }
+  .stat-value {
+    @apply text-3xl font-bold text-slate-100 font-headline tracking-tight;
+  }
+  .stat-label {
+    @apply text-xs text-slate-400 uppercase tracking-widest font-semibold font-mono;
+  }
+  .stat-change-up   { @apply text-xs text-brand-400 font-medium; }
+  .stat-change-down { @apply text-xs text-red-400 font-medium; }
+
+  /* ── Skeleton ──────────────────────────────────── */
+  .skeleton {
+    @apply bg-surface-600/70 animate-pulse rounded-[4px];
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-400 to-brand-300 bg-clip-text text-transparent;
+  }
+}

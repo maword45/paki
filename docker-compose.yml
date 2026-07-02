@@ -1,0 +1,294 @@
+version: "3.9"
+
+networks:
+  paki-net:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:
+  rabbitmq-data:
+  minio-data:
+
+x-nestjs-env: &nestjs-env
+  NODE_ENV: development
+  DATABASE_URL: postgresql://paki:paki_dev_secret@postgres:5432/paki_db
+  REDIS_HOST: redis
+  REDIS_PORT: 6379
+  RABBITMQ_URL: amqp://paki:paki_dev@rabbitmq:5672
+  JWT_SECRET: change_me_in_production_32chars_min
+  JWT_REFRESH_SECRET: change_me_refresh_secret_32chars
+  JWT_EXPIRES_IN: 15m
+  JWT_REFRESH_EXPIRES_IN: 7d
+
+services:
+  # ─── Infrastructure ─────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: paki-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: paki
+      POSTGRES_PASSWORD: paki_dev_secret
+      POSTGRES_DB: paki_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - paki-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paki -d paki_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: paki-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - paki-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: paki-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: paki
+      RABBITMQ_DEFAULT_PASS: paki_dev
+      RABBITMQ_DEFAULT_VHOST: /
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - paki-net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: paki-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio-data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    networks:
+      - paki-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  # ─── Backend Services ────────────────────────────────────────
+  api-gateway:
+    build:
+      context: .
+      dockerfile: infra/docker/api-gateway.Dockerfile
+    container_name: paki-api-gateway
+    restart: unless-stopped
+    environment:
+      <<: *nestjs-env
+      PORT: 3000
+      AUTH_SERVICE_URL: http://auth-service:3001
+      TENANT_SERVICE_URL: http://tenant-service:3002
+      PARKING_SERVICE_URL: http://parking-service:3003
+      RESERVATION_SERVICE_URL: http://reservation-service:3004
+      PAYMENT_SERVICE_URL: http://payment-service:3005
+      NOTIFICATION_SERVICE_URL: http://notification-service:3006
+      ANALYTICS_SERVICE_URL: http://analytics-service:3007
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./apps/api-gateway/src:/app/src
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks:
+      - paki-net
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: infra/docker/auth-service.Dockerfile
+    container_name: paki-auth-service
+    restart: unless-stopped
+    environment:
+      <<: *nestjs-env
+      PORT: 3001
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./apps/auth-service/src:/app/src
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks:
+      - paki-net
+
+  tenant-service:
+    build:
+      context: .
+      dockerfile: infra/docker/tenant-service.Dockerfile
+    container_name: paki-tenant-service
+    restart: unless-stopped
+    environment:
+      <<: *nestjs-env
+      PORT: 3002
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./apps/tenant-service/src:/app/src
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks:
+      - paki-net
+
+  parking-service:
+    build:
+      context: .
+      dockerfile: infra/docker/parking-service.Dockerfile
+    container_name: paki-parking-service
+    restart: unless-stopped
+    environment:
+      <<: *nestjs-env
+      PORT: 3003
+    ports:
+      - "3003:3003"
+    volumes:
+      - ./apps/parking-service/src:/app/src
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks:
+      - paki-net
+
+  reservation-service:
+    build:
+      context: .
+      dockerfile: infra/docker/reservation-service.Dockerfile
+    container_name: paki-reservation-service
+    restart: unless-stopped
+    environment:
+      <<: *nestjs-env
+      PORT: 3004
+    ports:
+      - "3004:3004"
+    volumes:
+      - ./apps/reservation-service/src:/app/src
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks:
+      - paki-net
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: infra/docker/payment-service.Dockerfile
+    container_name: paki-payment-service
+    restart: unless-stopped
+    environment:
+      <<: *nestjs-env
+      PORT: 3005
+      SELCOM_API_KEY: ${SELCOM_API_KEY:-}
+      SELCOM_API_SECRET: ${SELCOM_API_SECRET:-}
+      AZAMPAY_CLIENT_ID: ${AZAMPAY_CLIENT_ID:-}
+      AZAMPAY_CLIENT_SECRET: ${AZAMPAY_CLIENT_SECRET:-}
+    ports:
+      - "3005:3005"
+    volumes:
+      - ./apps/payment-service/src:/app/src
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks:
+      - paki-net
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: infra/docker/notification-service.Dockerfile
+    container_name: paki-notification-service
+    restart: unless-stopped
+    environment:
+      <<: *nestjs-env
+      PORT: 3006
+      AT_USERNAME: ${AT_USERNAME:-sandbox}
+      AT_API_KEY: ${AT_API_KEY:-}
+    ports:
+      - "3006:3006"
+    volumes:
+      - ./apps/notification-service/src:/app/src
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+    networks:
+      - paki-net
+
+  analytics-service:
+    build:
+      context: .
+      dockerfile: infra/docker/analytics-service.Dockerfile
+    container_name: paki-analytics-service
+    restart: unless-stopped
+    environment:
+      <<: *nestjs-env
+      PORT: 3007
+    ports:
+      - "3007:3007"
+    volumes:
+      - ./apps/analytics-service/src:/app/src
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks:
+      - paki-net
+
+  cv-service:
+    build:
+      context: .
+      dockerfile: infra/docker/cv-service.Dockerfile
+    container_name: paki-cv-service
+    restart: unless-stopped
+    environment:
+      PORT: 8000
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      RABBITMQ_URL: amqp://paki:paki_dev@rabbitmq:5672
+      YOLO_MODEL_PATH: ./models/yolov8n.pt
+      YOLO_CONFIDENCE_THRESHOLD: "0.5"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/cv-service:/app
+    depends_on:
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    networks:
+      - paki-net

@@ -1,0 +1,37 @@
+{
+  "name": "@paki/api-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "nest build",
+    "dev": "nest start --watch",
+    "start": "node dist/main",
+    "lint": "eslint src/**/*.ts",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@nestjs/common": "^10.4.15",
+    "@nestjs/core": "^10.4.15",
+    "@nestjs/platform-express": "^10.4.15",
+    "@nestjs/platform-socket.io": "^10.4.15",
+    "@nestjs/websockets": "^10.4.15",
+    "@nestjs/jwt": "^10.2.0",
+    "@nestjs/throttler": "^6.3.0",
+    "@nestjs/config": "^3.3.0",
+    "@paki/shared-types": "workspace:*",
+    "@paki/shared-utils": "workspace:*",
+    "axios": "^1.7.9",
+    "http-proxy-middleware": "^3.0.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^10.4.9",
+    "@nestjs/schematics": "^10.2.3",
+    "@paki/eslint-config": "workspace:*",
+    "@types/node": "^22.9.1",
+    "typescript": "^5.6.3"
+  }
+}

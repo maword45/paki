@@ -1,0 +1,287 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-service
+  namespace: paki
+  labels:
+    app: auth-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-service
+  template:
+    metadata:
+      labels:
+        app: auth-service
+    spec:
+      containers:
+        - name: auth-service
+          image: registry.hetzner.cloud/paki/auth-service:latest
+          ports:
+            - containerPort: 3001
+          resources:
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+          envFrom:
+            - secretRef:
+                name: paki-secrets
+            - configMapRef:
+                name: paki-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-service
+  namespace: paki
+spec:
+  ports:
+    - name: http
+      port: 3001
+      targetPort: 3001
+  selector:
+    app: auth-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tenant-service
+  namespace: paki
+  labels:
+    app: tenant-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tenant-service
+  template:
+    metadata:
+      labels:
+        app: tenant-service
+    spec:
+      containers:
+        - name: tenant-service
+          image: registry.hetzner.cloud/paki/tenant-service:latest
+          ports:
+            - containerPort: 3002
+          resources:
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+          envFrom:
+            - secretRef:
+                name: paki-secrets
+            - configMapRef:
+                name: paki-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tenant-service
+  namespace: paki
+spec:
+  ports:
+    - name: http
+      port: 3002
+      targetPort: 3002
+  selector:
+    app: tenant-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reservation-service
+  namespace: paki
+  labels:
+    app: reservation-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reservation-service
+  template:
+    metadata:
+      labels:
+        app: reservation-service
+    spec:
+      containers:
+        - name: reservation-service
+          image: registry.hetzner.cloud/paki/reservation-service:latest
+          ports:
+            - containerPort: 3004
+          resources:
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+          envFrom:
+            - secretRef:
+                name: paki-secrets
+            - configMapRef:
+                name: paki-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reservation-service
+  namespace: paki
+spec:
+  ports:
+    - name: http
+      port: 3004
+      targetPort: 3004
+  selector:
+    app: reservation-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-service
+  namespace: paki
+  labels:
+    app: payment-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment-service
+  template:
+    metadata:
+      labels:
+        app: payment-service
+    spec:
+      containers:
+        - name: payment-service
+          image: registry.hetzner.cloud/paki/payment-service:latest
+          ports:
+            - containerPort: 3005
+          resources:
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+          envFrom:
+            - secretRef:
+                name: paki-secrets
+            - configMapRef:
+                name: paki-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-service
+  namespace: paki
+spec:
+  ports:
+    - name: http
+      port: 3005
+      targetPort: 3005
+  selector:
+    app: payment-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-service
+  namespace: paki
+  labels:
+    app: notification-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notification-service
+  template:
+    metadata:
+      labels:
+        app: notification-service
+    spec:
+      containers:
+        - name: notification-service
+          image: registry.hetzner.cloud/paki/notification-service:latest
+          ports:
+            - containerPort: 3006
+          resources:
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+          envFrom:
+            - secretRef:
+                name: paki-secrets
+            - configMapRef:
+                name: paki-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-service
+  namespace: paki
+spec:
+  ports:
+    - name: http
+      port: 3006
+      targetPort: 3006
+  selector:
+    app: notification-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics-service
+  namespace: paki
+  labels:
+    app: analytics-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: analytics-service
+  template:
+    metadata:
+      labels:
+        app: analytics-service
+    spec:
+      containers:
+        - name: analytics-service
+          image: registry.hetzner.cloud/paki/analytics-service:latest
+          ports:
+            - containerPort: 3007
+          resources:
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+          envFrom:
+            - secretRef:
+                name: paki-secrets
+            - configMapRef:
+                name: paki-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: analytics-service
+  namespace: paki
+spec:
+  ports:
+    - name: http
+      port: 3007
+      targetPort: 3007
+  selector:
+    app: analytics-service

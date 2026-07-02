@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Paki — Smart Parking Platform · Tanzania</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #F7F6F2;
+            --surf: #EFEDE7;
+            --card: #FFFFFF;
+            --card2: #F9F8F5;
+            --border: #E2DDD4;
+            --border2: #C9C2B4;
+            --paki: #1B6B4A;
+            --pk: rgba(27, 107, 74, .10);
+            --pkg: rgba(27, 107, 74, .22);
+            --gold: #C97D1A;
+            --gd: rgba(201, 125, 26, .10);
+            --sky: #0369A1;
+            --sd: rgba(3, 105, 161, .09);
+            --red: #C0392B;
+            --rd: rgba(192, 57, 43, .10);
+            --violet: #6D28D9;
+            --vd: rgba(109, 40, 217, .10);
+            --amber: #B45309;
+            --ad: rgba(180, 83, 9, .10);
+            --ink: #14181F;
+            --text: #2C3340;
+            --muted: #8A8278;
+            --muted2: #545C6B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'League Spartan', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            letter-spacing: -0.01em;
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(247, 246, 242, .97);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 36px;
+            overflow-x: auto;
+            gap: 0;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 28px;
+            flex-shrink: 0;
+            padding: 12px 0;
+        }
+
+        .nav-brand-name {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: -0.03em;
+        }
+
+        .nav-brand-name span {
+            color: var(--paki);
+        }
+
+        .nav-brand-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: var(--paki);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .nl {
+            padding: 13px 14px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .4px;
+            color: var(--muted2);
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: .2s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nl:hover {
+            color: var(--ink);
+        }
+
+        .nl.on {
+            color: var(--paki);
+            border-bottom-color: var(--paki);
+        }
+
+        /* HERO */
+        #hero {
+            min-height: 84vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 72px 36px 56px;
+            max-width: 100%;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hbg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 65% 50% at 8% 60%, rgba(27, 107, 74, .10) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 35% at 90% 20%, rgba(201, 125, 26, .07) 0%, transparent 55%),
+                radial-gradient(ellipse 30% 30% at 50% 95%, rgba(3, 105, 161, .06) 0%, transparent 50%);
+        }
+
+        .hgrid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(0, 0, 0, .025) 47px, rgba(0, 0, 0, .025) 48px),
+                repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(0, 0, 0, .025) 47px, rgba(0, 0, 0, .025) 48px);
+            pointer-events: none;
+        }
+
+        .hin {
+            position: relative;
+            max-width: 1080px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hsuper {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: var(--paki);
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hh1 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: clamp(30px, 4.8vw, 58px);
+            font-weight: 900;
+            color: var(--ink);
+            line-height: 1.03;
+            margin-bottom: 10px;
+        }
+
+        .hh1 em {
+            color: var(--paki);
+            font-style: normal;
+        }
+
+        .hh1 .g {
+            color: var(--gold);
+        }
+
+        .hh1 .b {
+            color: var(--sky);
+        }
+
+        .hmeta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--muted2);
+            margin-bottom: 22px;
+            letter-spacing: .5px;
+        }
+
+        .hdesc {
+            max-width: 680px;
+            font-size: 15px;
+            line-height: 1.85;
+            color: var(--muted2);
+            font-weight: 300;
+            margin-bottom: 30px;
+            border-left: 3px solid var(--paki);
+            padding-left: 18px;
+        }
+
+        .hpills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .hpill {
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: 1px solid;
+        }
+
+        .hp-a {
+            background: var(--pk);
+            color: var(--paki);
+            border-color: rgba(27, 107, 74, .3);
+        }
+
+        .hp-b {
+            background: var(--gd);
+            color: var(--gold);
+            border-color: rgba(201, 125, 26, .3);
+        }
+
+        .hp-c {
+            background: var(--sd);
+            color: var(--sky);
+            border-color: rgba(3, 105, 161, .3);
+        }
+
+        .hp-d {
+            background: var(--vd);
+            color: var(--violet);
+            border-color: rgba(109, 40, 217, .3);
+        }
+
+        .hp-e {
+            background: var(--rd);
+            color: var(--red);
+            border-color: rgba(192, 57, 43, .3);
+        }
+
+        .hstats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            max-width: 860px;
+        }
+
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .statn {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--paki);
+        }
+
+        .statn.g {
+            color: var(--gold);
+        }
+
+        .statn.b {
+            color: var(--sky);
+        }
+
+        .statn.v {
+            color: var(--violet);
+        }
+
+        .statn.r {
+            color: var(--red);
+        }
+
+        .statl {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 56px 36px;
+            max-width: 1080px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .stitle {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .stitle span {
+            color: var(--paki);
+        }
+
+        .stitle .g {
+            color: var(--gold);
+        }
+
+        .stitle .b {
+            color: var(--sky);
+        }
+
+        .stitle .v {
+            color: var(--violet);
+        }
+
+        .slead {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--muted2);
+            font-weight: 300;
+            max-width: 700px;
+            margin-bottom: 32px;
+        }
+
+        .mb28 {
+            margin-bottom: 28px;
+        }
+
+        .mt24 {
+            margin-top: 24px;
+        }
+
+        .mt32 {
+            margin-top: 32px;
+        }
+
+        /* GRIDS */
+        .g2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .g3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+        }
+
+        .g4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            transition: border-color .2s;
+        }
+
+        .card:hover {
+            border-color: var(--border2);
+        }
+
+        .card-icon {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 5px;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: var(--muted2);
+            line-height: 1.55;
+        }
+
+        code {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            background: var(--pk);
+            color: var(--paki);
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        /* SUITE */
+        .suite {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .suite-hdr {
+            padding: 16px 22px 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .suite-icon {
+            font-size: 26px;
+        }
+
+        .suite-name {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .suite-motto {
+            font-size: 11px;
+            color: var(--muted);
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        .suite-body {
+            padding: 14px 22px 18px;
+        }
+
+        .suite-desc {
+            font-size: 12.5px;
+            color: var(--muted2);
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        /* CALLOUT */
+        .callout {
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+
+        .callout-title {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .callout-body {
+            font-size: 12px;
+            color: var(--muted2);
+            line-height: 1.7;
+        }
+
+        /* ARCH BLOCK */
+        .arch-block {
+            background: var(--ink);
+            border-radius: 12px;
+            padding: 28px 32px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11.5px;
+            color: #c8d4c0;
+            line-height: 2;
+            overflow-x: auto;
+        }
+
+        .arch-block .c {
+            color: #5ebd8a;
+        }
+
+        .arch-block .dim {
+            color: #4e5a48;
+        }
+
+        .arch-block .hl {
+            color: #f0c060;
+        }
+
+        /* ROADMAP */
+        .rm-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .rm-row {
+            display: flex;
+            gap: 0;
+            align-items: stretch;
+        }
+
+        .rm-num {
+            width: 44px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .rm-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'League Spartan', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .rm-vline {
+            width: 2px;
+            flex: 1;
+            margin-top: 4px;
+        }
+
+        .rm-card {
+            flex: 1;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-left: 14px;
+        }
+
+        .rm-head {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .rm-title {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .rm-label {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .rm-goal {
+            font-size: 12px;
+            color: var(--muted2);
+            margin-bottom: 8px;
+        }
+
+        .rm-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .rmtag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 4px;
+        }
+
+        .rm-focus {
+            font-size: 12px;
+            color: var(--muted2);
+            line-height: 1.6;
+        }
+
+        /* TABLE */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .data-table th {
+            padding: 11px 16px;
+            background: var(--surf);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 11px 16px;
+            font-size: 12px;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:nth-child(even) td {
+            background: var(--card2);
+        }
+
+        .data-table td:first-child {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        /* FEAT LIST */
+        .feat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .feat-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            padding: 9px 14px;
+            background: var(--surf);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .feat-name {
+            font-size: 12.5px;
+            color: var(--ink);
+        }
+
+        .feat-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* STACK ROWS */
+        .stack-row {
+            display: grid;
+            grid-template-columns: 160px 180px 1fr;
+            gap: 12px;
+            padding: 9px 14px;
+            background: var(--surf);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 6px;
+        }
+
+        .stack-layer {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--paki);
+        }
+
+        .stack-tech {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .stack-why {
+            font-size: 12px;
+            color: var(--muted2);
+        }
+
+        /* DIVIDER LABEL */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .section-divider span {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        /* HIGHLIGHT BAND */
+        .highlight-band {
+            background: linear-gradient(135deg, rgba(27, 107, 74, .08), rgba(201, 125, 26, .05));
+            border: 1px solid rgba(27, 107, 74, .2);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+
+        .highlight-band p {
+            font-size: 13.5px;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 28px 36px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* ANIMATIONS */
+        @keyframes up {
+            from {
+                opacity: 0;
+                transform: translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .hin>* {
+            animation: up .65s ease both;
+        }
+
+        .hsuper {
+            animation-delay: .0s
+        }
+
+        .hh1 {
+            animation-delay: .08s
+        }
+
+        .hmeta {
+            animation-delay: .15s
+        }
+
+        .hdesc {
+            animation-delay: .2s
+        }
+
+        .hpills {
+            animation-delay: .26s
+        }
+
+        .hstats {
+            animation-delay: .32s
+        }
+
+        @media(max-width:700px) {
+            .hstats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .g2,
+            .g3,
+            .g4 {
+                grid-template-columns: 1fr;
+            }
+
+            .stack-row {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 40px 20px;
+            }
+
+            #hero {
+                padding: 48px 20px 40px;
+            }
+
+            nav {
+                padding: 0 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-brand">
+            <div class="nav-brand-name"><span>Paki</span></div>
+            <div class="nav-brand-badge">Platform Docs</div>
+        </div>
+        <a class="nl on" href="#hero">Overview</a>
+        <a class="nl" href="#problem">Problem</a>
+        <a class="nl" href="#solution">Solution</a>
+        <a class="nl" href="#architecture">Architecture</a>
+        <a class="nl" href="#features">Features</a>
+        <a class="nl" href="#stack">Tech Stack</a>
+        <a class="nl" href="#deployment">Deployment</a>
+        <a class="nl" href="#revenue">Revenue</a>
+        <a class="nl" href="#roadmap">Roadmap</a>
+        <a class="nl" href="#research">Research Basis</a>
+    </nav>
+
+    <!-- HERO -->
+    <div id="hero">
+        <div class="hbg"></div>
+        <div class="hgrid"></div>
+        <div class="hin">
+            <div class="hsuper">Smart Parking Platform · Tanzania · 2026</div>
+            <h1 class="hh1">
+                <em>Paki</em> — <span class="g">Intelligent</span><br />
+                Parking for <span class="b">Urban Tanzania</span>
+            </h1>
+            <div class="hmeta">BCS/31043/2301/DT · Kampala International University · June 2026</div>
+            <p class="hdesc">
+                A Motor Vehicle Digital Parking Space Optimization System designed to eliminate parking chaos
+                in Dar es Salaam — leveraging existing CCTV infrastructure, AI-powered occupancy detection,
+                and mobile-first payments to transform how Tanzania parks.
+            </p>
+            <div class="hpills">
+                <span class="hpill hp-a">CCTV-Native AI</span>
+                <span class="hpill hp-b">Zero New Sensors</span>
+                <span class="hpill hp-c">Mobile Money First</span>
+                <span class="hpill hp-d">Multi-Tenant SaaS</span>
+                <span class="hpill hp-e">Real-Time Availability</span>
+            </div>
+            <div class="hstats">
+                <div class="stat">
+                    <div class="statn">30%</div>
+                    <div class="statl">Avg. time wasted searching for parking in DSM</div>
+                </div>
+                <div class="stat">
+                    <div class="statn g">6+</div>
+                    <div class="statl">Target venue types: malls, hotels, hospitals, offices…</div>
+                </div>
+                <div class="stat">
+                    <div class="statn b">1–3s</div>
+                    <div class="statl">Target latency for live slot update to driver app</div>
+                </div>
+                <div class="stat">
+                    <div class="statn v">5</div>
+                    <div class="statl">Mobile money integrations: M-Pesa, Airtel, Tigo, Halo, Mixx</div>
+                </div>
+                <div class="stat">
+                    <div class="statn r">0</div>
+                    <div class="statl">New IoT sensors required for base deployment</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROBLEM -->
+    <section id="problem">
+        <div class="eyebrow">01 · Problem Statement</div>
+        <h2 class="stitle">Dar es Salaam has a <span>parking crisis</span></h2>
+        <p class="slead">Rapid urbanization and vehicle growth have overwhelmed existing parking infrastructure. Manual
+            systems, absent real-time data, and no digital allocation leave drivers circling and cities congested.</p>
+
+        <div class="highlight-band">
+            <p>In Dar es Salaam — Tanzania's largest commercial city — drivers spend significant time <strong>cruising
+                    for parking</strong>, directly worsening traffic congestion, fuel waste, and environmental
+                pollution. Most parking operations still rely on manual attendants with no real-time visibility into
+                space availability.</p>
+        </div>
+
+        <div class="g3 mb28">
+            <div class="card">
+                <div class="card-icon">🚗</div>
+                <div class="card-title">Cruising for Parking</div>
+                <div class="card-desc">Drivers circle blocks repeatedly with no information on whether a space exists
+                    ahead — wasting fuel, adding to congestion, and raising frustration.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <div class="card-title">Manual-Only Management</div>
+                <div class="card-desc">Parking attendants physically monitor spaces without digital tools. No occupancy
+                    data, no booking coordination, no enforcement visibility at scale.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📉</div>
+                <div class="card-title">Revenue Leakage</div>
+                <div class="card-desc">Untracked overstays, cash-only collection with no audit trail, and underutilized
+                    spaces during off-peak hours — all translating to lost income for operators.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏙️</div>
+                <div class="card-title">No Infrastructure Parity</div>
+                <div class="card-desc">Vehicle ownership has grown far faster than parking infrastructure investment.
+                    Commercial zones, hospitals, and universities face daily gridlock at entrances.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌫️</div>
+                <div class="card-title">Environmental Impact</div>
+                <div class="card-desc">Unnecessary vehicle movement from parking searches increases fuel consumption and
+                    carbon emissions in an already congested urban environment.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚖️</div>
+                <div class="card-title">Uneven Utilization</div>
+                <div class="card-desc">Some areas overflow while nearby lots sit half-empty. Without real-time data,
+                    drivers and operators both make uninformed decisions.</div>
+            </div>
+        </div>
+
+        <div class="eyebrow" style="margin-top:32px;">Research-Backed Context</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Source</th>
+                    <th>Finding</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Ala'anzy et al., 2025</td>
+                    <td>Real-time smart parking reduces search time and significantly improves traffic flow efficiency
+                    </td>
+                </tr>
+                <tr>
+                    <td>Channamallu et al., 2023</td>
+                    <td>Traditional systems lack real-time coordination — leading to inefficient space use and
+                        congestion</td>
+                </tr>
+                <tr>
+                    <td>Durairaj et al., 2025</td>
+                    <td>Conventional systems fail at peak demand — causing congestion, inefficiency, and revenue loss
+                    </td>
+                </tr>
+                <tr>
+                    <td>Msigwa, Bwana & China, 2013</td>
+                    <td>Dar es Salaam faces serious parking shortages and inefficient management due to reliance on
+                        manual methods</td>
+                </tr>
+                <tr>
+                    <td>Kusyama, Magemo & Giga, 2024</td>
+                    <td>Digital parking systems can improve urban mobility and support economic development in Tanzania
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SOLUTION -->
+    <section id="solution">
+        <div class="eyebrow">02 · The Solution</div>
+        <h2 class="stitle"><span>Paki</span> — a full-stack parking intelligence platform</h2>
+        <p class="slead">Paki is not just an app. It is a commercial smart parking operating system for East Africa —
+            purpose-built for Tanzania's infrastructure realities, sold as SaaS to property owners and operators.</p>
+
+        <div class="section-divider"><span>Core Value Proposition</span></div>
+
+        <div class="highlight-band">
+            <p>Paki's primary competitive moat is its <strong>zero-sensor deployment model</strong>. While every
+                alternative requires expensive ground sensors, smart barriers, or IoT hardware, Paki reuses the CCTV
+                infrastructure businesses already own — reducing deployment cost by up to 80% and making scaling
+                dramatically faster.</p>
+        </div>
+
+        <div class="g3 mb28">
+            <div class="suite">
+                <div class="suite-hdr">
+                    <div class="suite-icon">📱</div>
+                    <div>
+                        <div class="suite-name" style="color:var(--paki);">For Drivers</div>
+                        <div class="suite-motto">Find. Reserve. Pay. Park.</div>
+                    </div>
+                </div>
+                <div class="suite-body">
+                    <div class="suite-desc">A mobile-first experience that gives drivers real power over their parking
+                        before they even leave home.</div>
+                    <div class="feat-list">
+                        <div class="feat-row"><span class="feat-name">Real-time slot availability</span><span
+                                class="feat-tag" style="background:var(--pk);color:var(--paki);">LIVE</span></div>
+                        <div class="feat-row"><span class="feat-name">Advance reservation by time/zone</span><span
+                                class="feat-tag" style="background:var(--gd);color:var(--gold);">BOOK</span></div>
+                        <div class="feat-row"><span class="feat-name">In-app navigation to lot</span><span
+                                class="feat-tag" style="background:var(--sd);color:var(--sky);">NAV</span></div>
+                        <div class="feat-row"><span class="feat-name">Mobile money payment</span><span class="feat-tag"
+                                style="background:var(--pk);color:var(--paki);">PAY</span></div>
+                        <div class="feat-row"><span class="feat-name">Overstay & expiry alerts</span><span
+                                class="feat-tag" style="background:var(--rd);color:var(--red);">ALERT</span></div>
+                        <div class="feat-row"><span class="feat-name">Parking history & receipts</span><span
+                                class="feat-tag" style="background:var(--vd);color:var(--violet);">LOG</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="suite">
+                <div class="suite-hdr">
+                    <div class="suite-icon">🏢</div>
+                    <div>
+                        <div class="suite-name" style="color:var(--gold);">For Property Owners</div>
+                        <div class="suite-motto">Visibility. Revenue. Control.</div>
+                    </div>
+                </div>
+                <div class="suite-body">
+                    <div class="suite-desc">Turn parking from a cost center into a managed revenue stream with full
+                        occupancy analytics and business intelligence.</div>
+                    <div class="feat-list">
+                        <div class="feat-row"><span class="feat-name">Live occupancy dashboard</span><span
+                                class="feat-tag" style="background:var(--pk);color:var(--paki);">LIVE</span></div>
+                        <div class="feat-row"><span class="feat-name">Revenue analytics & reporting</span><span
+                                class="feat-tag" style="background:var(--gd);color:var(--gold);">REVENUE</span></div>
+                        <div class="feat-row"><span class="feat-name">Peak-hour congestion insights</span><span
+                                class="feat-tag" style="background:var(--sd);color:var(--sky);">DATA</span></div>
+                        <div class="feat-row"><span class="feat-name">Reservation management panel</span><span
+                                class="feat-tag" style="background:var(--pk);color:var(--paki);">MGMT</span></div>
+                        <div class="feat-row"><span class="feat-name">Multi-zone pricing rules</span><span
+                                class="feat-tag" style="background:var(--gd);color:var(--gold);">PRICE</span></div>
+                        <div class="feat-row"><span class="feat-name">White-label option</span><span class="feat-tag"
+                                style="background:var(--vd);color:var(--violet);">PRO</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="suite">
+                <div class="suite-hdr">
+                    <div class="suite-icon">🔍</div>
+                    <div>
+                        <div class="suite-name" style="color:var(--sky);">For Parking Operators</div>
+                        <div class="suite-motto">Monitor. Enforce. Respond.</div>
+                    </div>
+                </div>
+                <div class="suite-body">
+                    <div class="suite-desc">Security teams and parking staff get ground-level operational tools that
+                        replace walkie-talkies and manual counting.</div>
+                    <div class="feat-list">
+                        <div class="feat-row"><span class="feat-name">CCTV-linked live monitoring</span><span
+                                class="feat-tag" style="background:var(--pk);color:var(--paki);">LIVE</span></div>
+                        <div class="feat-row"><span class="feat-name">Vehicle tracking per slot</span><span
+                                class="feat-tag" style="background:var(--sd);color:var(--sky);">TRACK</span></div>
+                        <div class="feat-row"><span class="feat-name">Overstay detection & alerts</span><span
+                                class="feat-tag" style="background:var(--rd);color:var(--red);">ENFORCE</span></div>
+                        <div class="feat-row"><span class="feat-name">Incident & anomaly logging</span><span
+                                class="feat-tag" style="background:var(--gd);color:var(--gold);">LOG</span></div>
+                        <div class="feat-row"><span class="feat-name">Reservation validation (QR)</span><span
+                                class="feat-tag" style="background:var(--pk);color:var(--paki);">VALID</span></div>
+                        <div class="feat-row"><span class="feat-name">Mobile operator interface</span><span
+                                class="feat-tag" style="background:var(--vd);color:var(--violet);">MOBILE</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="eyebrow mt32">Target Markets in Tanzania</div>
+        <table class="data-table mt24">
+            <thead>
+                <tr>
+                    <th>Venue Type</th>
+                    <th>Primary Pain</th>
+                    <th>Paki Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Shopping Malls</td>
+                    <td>High volume, no occupancy data, congested entrances</td>
+                    <td>Live availability map, reservation, revenue analytics</td>
+                </tr>
+                <tr>
+                    <td>Hospitals</td>
+                    <td>Patients spending time parking instead of receiving care</td>
+                    <td>Priority booking, fast space location, reduced entrance queues</td>
+                </tr>
+                <tr>
+                    <td>Universities</td>
+                    <td>Morning-rush congestion, no enforcement on reserved spaces</td>
+                    <td>Zone-based permits, student/staff separation, overstay alerts</td>
+                </tr>
+                <tr>
+                    <td>Hotels</td>
+                    <td>Guest experience expectations, valet coordination</td>
+                    <td>Pre-arrival reservation, premium tracking, white-label app</td>
+                </tr>
+                <tr>
+                    <td>Corporate Offices</td>
+                    <td>Staff assigned-space management, visitor chaos</td>
+                    <td>Resident + visitor management, reserved enforcement</td>
+                </tr>
+                <tr>
+                    <td>Apartments</td>
+                    <td>Resident vs. guest parking disputes</td>
+                    <td>Tenant management, guest passes, occupancy visibility</td>
+                </tr>
+                <tr>
+                    <td>Event Venues</td>
+                    <td>Surge capacity, no guidance on day</td>
+                    <td>Event-based reservation bursts, live guidance</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture">
+        <div class="eyebrow">03 · System Architecture</div>
+        <h2 class="stitle">Built on what <span>already exists</span></h2>
+        <p class="slead">Paki's infrastructure philosophy: reuse first. Every component is designed to layer on top of
+            existing CCTV networks, internet infrastructure, and security rooms — not replace them.</p>
+
+        <div class="section-divider"><span>Infrastructure Reuse Map</span></div>
+        <table class="data-table mb28">
+            <thead>
+                <tr>
+                    <th>Existing Asset</th>
+                    <th>Paki Purpose</th>
+                    <th>Benefit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>CCTV Cameras (Hikvision, Dahua, Uniview)</td>
+                    <td>Vehicle & occupancy detection via RTSP stream</td>
+                    <td>No new hardware cost, instant rollout</td>
+                </tr>
+                <tr>
+                    <td>Security Room PCs / NVR machines</td>
+                    <td>Edge AI processing node</td>
+                    <td>AI runs on-site, cloud bandwidth stays minimal</td>
+                </tr>
+                <tr>
+                    <td>Business Internet</td>
+                    <td>Metadata relay to cloud platform</td>
+                    <td>Only JSON state data transmitted — not raw video</td>
+                </tr>
+                <tr>
+                    <td>Smartphones (staff)</td>
+                    <td>Operator dashboard & enforcement interface</td>
+                    <td>Zero new devices needed for operations team</td>
+                </tr>
+                <tr>
+                    <td>Mobile Money (M-Pesa, Airtel, Tigo)</td>
+                    <td>Driver payment layer</td>
+                    <td>Payments work day one with no card hardware</td>
+                </tr>
+                <tr>
+                    <td>Parking lot layout</td>
+                    <td>Polygon slot mapping in admin dashboard</td>
+                    <td>Visual calibration — no sensors, no drilling</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-divider"><span>High-Level System Architecture</span></div>
+        <div class="arch-block mb28">
+            <span class="dim"> ┌─────────────────────────────┐</span>
+            <span class="dim"> │ </span><span class="hl">DRIVER MOBILE APP</span><span class="dim"> │</span>
+            <span class="dim"> └──────────────┬──────────────┘</span>
+            <span class="dim"> │ HTTPS</span>
+            <span class="dim"> ┌──────────────▼──────────────┐</span>
+            <span class="dim"> │ </span><span class="c">API GATEWAY LAYER</span><span class="dim"> │</span>
+            <span class="dim"> └──────┬──────────┬────────────┘</span>
+            <span class="dim"> │ │</span>
+            <span class="dim"> ┌─────────────────┼──────────┼────────────────┐</span>
+            <span class="dim"> │ │ │ │</span>
+            <span class="c"> Realtime Engine Reservation Eng. Payment Engine Auth Service</span>
+            <span class="dim"> │ │ │</span>
+            <span class="c"> Redis PostgreSQL Mobile Money APIs</span>
+            <span class="dim"> │ (Selcom / AzamPay / Pesapal)</span>
+            <span class="dim"> │</span>
+            <span class="hl"> Parking Intelligence Engine</span>
+            <span class="dim"> │</span>
+            <span class="dim"> ┌─────┴──────────────────────────────────────┐</span>
+            <span class="c"> │ Computer Vision Processing Layer │</span>
+            <span class="dim"> │ ├── CCTV Stream Processor (RTSP) │</span>
+            <span class="dim"> │ ├── Occupancy Detection (YOLOv8) │</span>
+            <span class="dim"> │ ├── Polygon Slot Mapping │</span>
+            <span class="dim"> │ ├── Temporal Smoothing & Confidence Filter │</span>
+            <span class="dim"> │ └── Event & Overstay Detection │</span>
+            <span class="dim"> └────────────────────────┬───────────────────┘</span>
+            <span class="dim"> │ RTSP</span>
+            <span class="c"> Existing CCTV Cameras (on-premises)</span>
+        </div>
+
+        <div class="section-divider"><span>Edge Processing Layer</span></div>
+        <p class="slead" style="margin-bottom:20px;">Instead of streaming raw video to the cloud (expensive, slow,
+            bandwidth-heavy), Paki's edge agent processes frames locally and sends only lightweight JSON state updates
+            upstream.</p>
+
+        <div class="g2 mb28">
+            <div class="callout" style="background:var(--pk);border:1px solid rgba(27,107,74,.25);">
+                <div class="callout-title" style="color:var(--paki);">❌ Without Edge Processing</div>
+                <div class="callout-body">Raw video streams from all cameras → Cloud GPU. Bandwidth explodes. Costs
+                    explode. Latency unacceptable. Unscalable from first site.</div>
+            </div>
+            <div class="callout" style="background:rgba(201,125,26,.06);border:1px solid rgba(201,125,26,.25);">
+                <div class="callout-title" style="color:var(--gold);">✅ With Paki Edge Agent</div>
+                <div class="callout-body">Local detection → send only: <code>{"slot":"A12","status":"occupied"}</code>
+                    to cloud. Bandwidth stays minimal. Scales to 50+ sites easily.</div>
+            </div>
+        </div>
+
+        <div class="g3">
+            <div class="card">
+                <div class="card-icon">🖥️</div>
+                <div class="card-title">Tier 1 — No Extra Hardware</div>
+                <div class="card-desc">Small lots, offices, apartments. Edge AI runs directly on the existing security
+                    room PC or NVR. Zero additional spend. Docker containerised.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <div class="card-title">Tier 2 — Dedicated Mini PC</div>
+                <div class="card-desc">High-volume sites needing dedicated compute. Intel NUC or refurbished mini PCs —
+                    still dramatically cheaper than any IoT sensor network.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">☁️</div>
+                <div class="card-title">Cloud Platform</div>
+                <div class="card-desc">Multi-tenant SaaS backend. MVP hosted on Hetzner/DigitalOcean. Scale path to AWS
+                    Cape Town or Azure South Africa for growth.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+        <div class="eyebrow">04 · Platform Features</div>
+        <h2 class="stitle">Every layer of the <span>parking experience</span></h2>
+        <p class="slead">From the moment a driver opens the app to the moment an administrator reviews last month's
+            revenue — Paki covers the full stack.</p>
+
+        <div class="section-divider"><span>Occupancy Detection Engine</span></div>
+        <div class="g2 mb28">
+            <div>
+                <div class="eyebrow" style="margin-bottom:12px;">How Slot Detection Works</div>
+                <div class="feat-list">
+                    <div class="feat-row"><span class="feat-name">1. Admin draws polygon over each slot in camera
+                            view</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">SETUP</span></div>
+                    <div class="feat-row"><span class="feat-name">2. YOLOv8 detects vehicles in each frame</span><span
+                            class="feat-tag" style="background:var(--sd);color:var(--sky);">AI</span></div>
+                    <div class="feat-row"><span class="feat-name">3. Vehicle centroid checked against polygon
+                            bounds</span><span class="feat-tag"
+                            style="background:var(--sd);color:var(--sky);">DETECT</span></div>
+                    <div class="feat-row"><span class="feat-name">4. Confidence + temporal smoothing applied</span><span
+                            class="feat-tag" style="background:var(--gd);color:var(--gold);">FILTER</span></div>
+                    <div class="feat-row"><span class="feat-name">5. Status broadcast: OCCUPIED or AVAILABLE</span><span
+                            class="feat-tag" style="background:var(--pk);color:var(--paki);">PUBLISH</span></div>
+                    <div class="feat-row"><span class="feat-name">6. Redis updates, WebSocket pushed to all
+                            clients</span><span class="feat-tag"
+                            style="background:var(--vd);color:var(--violet);">REALTIME</span></div>
+                </div>
+            </div>
+            <div>
+                <div class="eyebrow" style="margin-bottom:12px;">Tanzania-Specific AI Hardening</div>
+                <div class="feat-list">
+                    <div class="feat-row"><span class="feat-name">Frame filtering for dust & rain
+                            degradation</span><span class="feat-tag"
+                            style="background:var(--rd);color:var(--red);">ROBUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Confidence thresholding to suppress false
+                            positives</span><span class="feat-tag"
+                            style="background:var(--rd);color:var(--red);">ROBUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Night mode optimization for low-light
+                            cameras</span><span class="feat-tag"
+                            style="background:var(--rd);color:var(--red);">ROBUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Glare & sun-angle compensation</span><span
+                            class="feat-tag" style="background:var(--rd);color:var(--red);">ROBUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Temporal smoothing — no single-frame
+                            flicker</span><span class="feat-tag"
+                            style="background:var(--gd);color:var(--gold);">SMOOTH</span></div>
+                    <div class="feat-row"><span class="feat-name">Occlusion handling for partially visible
+                            vehicles</span><span class="feat-tag"
+                            style="background:var(--gd);color:var(--gold);">SMART</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"><span>Reservation & Payment System</span></div>
+        <div class="g2 mb28">
+            <div>
+                <div class="callout" style="background:var(--surf);border:1px solid var(--border);">
+                    <div class="callout-title" style="color:var(--ink);">Reservation Flow</div>
+                    <div class="callout-body">
+                        Driver selects location → Views live availability → Chooses duration → System locks slot →
+                        Mobile money payment → Activation confirmed → QR code or plate validation on arrival →
+                        Overstay monitoring begins → Expiry notification → Session ends → Slot returned to pool
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="eyebrow" style="margin-bottom:12px;">Payment Integrations</div>
+                <div class="feat-list">
+                    <div class="feat-row"><span class="feat-name">M-Pesa (Vodacom Tanzania)</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">LIVE</span></div>
+                    <div class="feat-row"><span class="feat-name">Airtel Money</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">LIVE</span></div>
+                    <div class="feat-row"><span class="feat-name">Tigo Pesa</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">LIVE</span></div>
+                    <div class="feat-row"><span class="feat-name">HaloPesa</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">LIVE</span></div>
+                    <div class="feat-row"><span class="feat-name">Mixx by Yas</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">LIVE</span></div>
+                    <div class="feat-row"><span class="feat-name">Aggregated via Selcom / AzamPay / Pesapal</span><span
+                            class="feat-tag" style="background:var(--gd);color:var(--gold);">AGGREGATED</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"><span>Multi-Tenant Architecture</span></div>
+        <div class="highlight-band">
+            <p>Paki is not a single parking system — it is a <strong>parking infrastructure platform</strong>. Every
+                business is an isolated tenant with their own cameras, zones, pricing rules, staff, reservations, and
+                analytics. One platform, infinite properties.</p>
+        </div>
+        <div class="g4">
+            <div class="card">
+                <div class="card-icon">🔐</div>
+                <div class="card-title">Tenant Isolation</div>
+                <div class="card-desc">Complete data separation between properties. No cross-tenant data leakage.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">💲</div>
+                <div class="card-title">Per-Tenant Pricing</div>
+                <div class="card-desc">Each site sets its own hourly rates, zone pricing, peak surcharges, and
+                    validation rules.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <div class="card-title">Staff Management</div>
+                <div class="card-desc">Operators, managers and admins per tenant with role-based access control.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <div class="card-title">Independent Analytics</div>
+                <div class="card-desc">Each tenant sees only their own occupancy trends, revenue reports, and booking
+                    data.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section id="stack">
+        <div class="eyebrow">05 · Technology Stack</div>
+        <h2 class="stitle">Production-grade tools, <span class="b">Tanzania-optimised</span></h2>
+        <p class="slead">Every technology choice is deliberate — selected for performance in bandwidth-constrained
+            environments, local developer availability, and long-term maintainability.</p>
+
+        <div class="eyebrow" style="margin-bottom:12px;">Backend Services</div>
+        <div class="stack-row"><span class="stack-layer">APIs</span><span class="stack-tech">NestJS
+                (TypeScript)</span><span class="stack-why">Structured microservices, strong typing, production
+                ecosystem</span></div>
+        <div class="stack-row"><span class="stack-layer">AI / CV Service</span><span class="stack-tech">Python +
+                FastAPI</span><span class="stack-why">YOLOv8, OpenCV, ONNX Runtime — best-in-class CV tooling</span>
+        </div>
+        <div class="stack-row"><span class="stack-layer">Primary Database</span><span
+                class="stack-tech">PostgreSQL</span><span class="stack-why">Relational integrity for reservations,
+                tenants, payments</span></div>
+        <div class="stack-row"><span class="stack-layer">Realtime / Cache</span><span
+                class="stack-tech">Redis</span><span class="stack-why">Sub-millisecond slot state updates, pub/sub for
+                WebSockets</span></div>
+        <div class="stack-row"><span class="stack-layer">Messaging</span><span class="stack-tech">RabbitMQ</span><span
+                class="stack-why">Event-driven inter-service communication, async processing</span></div>
+        <div class="stack-row"><span class="stack-layer">File Storage</span><span
+                class="stack-tech">S3-Compatible</span><span class="stack-why">CCTV frame samples, receipts, reports —
+                Hetzner Object Storage</span></div>
+
+        <div class="eyebrow mt32" style="margin-bottom:12px;">Frontend & Mobile</div>
+        <div class="stack-row"><span class="stack-layer">Mobile App</span><span class="stack-tech">Flutter</span><span
+                class="stack-why">Single codebase for Android-dominant Tanzania market, faster GTM</span></div>
+        <div class="stack-row"><span class="stack-layer">Operator Dashboard</span><span class="stack-tech">Next.js +
+                Tailwind CSS</span><span class="stack-why">SSR for performance, clean admin UI, real-time WebSocket
+                support</span></div>
+        <div class="stack-row"><span class="stack-layer">Maps</span><span class="stack-tech">Mapbox</span><span
+                class="stack-why">Flexible, offline-capable tiles, works well in low-bandwidth</span></div>
+        <div class="stack-row"><span class="stack-layer">Charts</span><span class="stack-tech">Recharts</span><span
+                class="stack-why">Lightweight, composable analytics visualisations for dashboards</span></div>
+
+        <div class="eyebrow mt32" style="margin-bottom:12px;">Edge AI</div>
+        <div class="stack-row"><span class="stack-layer">Object Detection</span><span
+                class="stack-tech">YOLOv8</span><span class="stack-why">State-of-art vehicle detection, runs on CPU with
+                acceptable FPS</span></div>
+        <div class="stack-row"><span class="stack-layer">Vision Processing</span><span
+                class="stack-tech">OpenCV</span><span class="stack-why">Frame pre-processing, polygon intersection,
+                stream handling</span></div>
+        <div class="stack-row"><span class="stack-layer">Model Runtime</span><span class="stack-tech">ONNX
+                Runtime</span><span class="stack-why">Cross-platform inference, optional TensorRT acceleration</span>
+        </div>
+        <div class="stack-row"><span class="stack-layer">Containerisation</span><span
+                class="stack-tech">Docker</span><span class="stack-why">One-command edge agent installation on any Linux
+                PC</span></div>
+
+        <div class="eyebrow mt32" style="margin-bottom:12px;">Microservices</div>
+        <div class="g4 mt24">
+            <div class="card">
+                <div class="card-title"><code>auth-service</code></div>
+                <div class="card-desc">JWT authentication, role-based access, tenant session management</div>
+            </div>
+            <div class="card">
+                <div class="card-title"><code>tenant-service</code></div>
+                <div class="card-desc">Property onboarding, configuration, billing integration</div>
+            </div>
+            <div class="card">
+                <div class="card-title"><code>parking-service</code></div>
+                <div class="card-desc">Slot state machine, availability engine, polygon mapping</div>
+            </div>
+            <div class="card">
+                <div class="card-title"><code>cv-service</code></div>
+                <div class="card-desc">CCTV stream processing, YOLO inference, event publishing</div>
+            </div>
+            <div class="card">
+                <div class="card-title"><code>reservation-service</code></div>
+                <div class="card-desc">Booking lifecycle, slot locking, QR generation, expiry handling</div>
+            </div>
+            <div class="card">
+                <div class="card-title"><code>payment-service</code></div>
+                <div class="card-desc">Mobile money integration, transaction records, refund flows</div>
+            </div>
+            <div class="card">
+                <div class="card-title"><code>notification-service</code></div>
+                <div class="card-desc">Push alerts, SMS, in-app — overstay, expiry, confirmations</div>
+            </div>
+            <div class="card">
+                <div class="card-title"><code>analytics-service</code></div>
+                <div class="card-desc">Occupancy trends, revenue reports, peak-hour analysis</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPLOYMENT -->
+    <section id="deployment">
+        <div class="eyebrow">06 · Deployment Model</div>
+        <h2 class="stitle">On-site setup in <span>5 steps</span></h2>
+        <p class="slead">Paki's deployment model is lean by design. A new property can go live within days, not months —
+            no civil works, no sensor installation, no lengthy procurement.</p>
+
+        <div class="rm-wrap mb28">
+            <div class="rm-row">
+                <div class="rm-num">
+                    <div class="rm-dot" style="background:var(--pk);color:var(--paki);">1</div>
+                    <div class="rm-vline" style="background:var(--border);"></div>
+                </div>
+                <div class="rm-card">
+                    <div class="rm-head"><span class="rm-title">Site Assessment</span><span
+                            class="rm-label">Pre-Installation</span></div>
+                    <div class="rm-goal">Evaluate camera positions, internet quality, and parking layout to confirm Paki
+                        feasibility and plan slot mapping.</div>
+                    <div class="rm-tags">
+                        <span class="rmtag" style="background:var(--pk);color:var(--paki);">Camera Audit</span>
+                        <span class="rmtag" style="background:var(--gd);color:var(--gold);">Coverage Check</span>
+                        <span class="rmtag" style="background:var(--sd);color:var(--sky);">Bandwidth Test</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rm-row">
+                <div class="rm-num">
+                    <div class="rm-dot" style="background:var(--gd);color:var(--gold);">2</div>
+                    <div class="rm-vline" style="background:var(--border);"></div>
+                </div>
+                <div class="rm-card">
+                    <div class="rm-head"><span class="rm-title">Camera Calibration</span><span class="rm-label">Slot
+                            Mapping</span></div>
+                    <div class="rm-goal">Admin draws parking slot polygons on live camera view in the dashboard. No
+                        physical markers, no drilling, no sensors.</div>
+                    <div class="rm-tags">
+                        <span class="rmtag" style="background:var(--pk);color:var(--paki);">Visual Polygon Tool</span>
+                        <span class="rmtag" style="background:var(--gd);color:var(--gold);">Slot Labelling</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rm-row">
+                <div class="rm-num">
+                    <div class="rm-dot" style="background:var(--sd);color:var(--sky);">3</div>
+                    <div class="rm-vline" style="background:var(--border);"></div>
+                </div>
+                <div class="rm-card">
+                    <div class="rm-head"><span class="rm-title">Edge Agent Installation</span><span
+                            class="rm-label">On-Premises</span></div>
+                    <div class="rm-goal">Docker-based edge AI service installed on the existing security room PC. Pulls
+                        CCTV RTSP streams and begins local inference.</div>
+                    <div class="rm-tags">
+                        <span class="rmtag" style="background:var(--sd);color:var(--sky);">Docker Install</span>
+                        <span class="rmtag" style="background:var(--pk);color:var(--paki);">RTSP Config</span>
+                        <span class="rmtag" style="background:var(--vd);color:var(--violet);">AI Calibration</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rm-row">
+                <div class="rm-num">
+                    <div class="rm-dot" style="background:var(--vd);color:var(--violet);">4</div>
+                    <div class="rm-vline" style="background:var(--border);"></div>
+                </div>
+                <div class="rm-card">
+                    <div class="rm-head"><span class="rm-title">Cloud Tenant Linking</span><span
+                            class="rm-label">Platform Onboarding</span></div>
+                    <div class="rm-goal">Property registered as tenant in Paki platform. Pricing rules set, staff
+                        accounts created, payment provider connected.</div>
+                    <div class="rm-tags">
+                        <span class="rmtag" style="background:var(--vd);color:var(--violet);">Tenant Setup</span>
+                        <span class="rmtag" style="background:var(--gd);color:var(--gold);">Pricing Config</span>
+                        <span class="rmtag" style="background:var(--pk);color:var(--paki);">Payment Link</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rm-row">
+                <div class="rm-num">
+                    <div class="rm-dot" style="background:var(--pk);color:var(--paki);">5</div>
+                </div>
+                <div class="rm-card">
+                    <div class="rm-head"><span class="rm-title">Go Live</span><span class="rm-label">Production</span>
+                    </div>
+                    <div class="rm-goal">Real-time monitoring begins. Drivers can discover, reserve and pay. Operators
+                        monitor occupancy. Analytics start accumulating.</div>
+                    <div class="rm-tags">
+                        <span class="rmtag" style="background:var(--pk);color:var(--paki);">Live Detection</span>
+                        <span class="rmtag" style="background:var(--gd);color:var(--gold);">Driver App Active</span>
+                        <span class="rmtag" style="background:var(--sd);color:var(--sky);">Analytics Running</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="eyebrow">Camera Requirements for Detection</div>
+        <table class="data-table mt24">
+            <thead>
+                <tr>
+                    <th>Requirement</th>
+                    <th>Minimum</th>
+                    <th>Recommended</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Resolution</td>
+                    <td>720p</td>
+                    <td>1080p Full HD</td>
+                </tr>
+                <tr>
+                    <td>Frame Rate</td>
+                    <td>10 FPS</td>
+                    <td>15–25 FPS</td>
+                </tr>
+                <tr>
+                    <td>Camera Position</td>
+                    <td>Side elevated</td>
+                    <td>Top-down or elevated side angle</td>
+                </tr>
+                <tr>
+                    <td>Coverage</td>
+                    <td>4+ slots per camera</td>
+                    <td>8–12 slots per camera with wide lens</td>
+                </tr>
+                <tr>
+                    <td>Night Vision</td>
+                    <td>Optional</td>
+                    <td>Strongly preferred for 24/7 operation</td>
+                </tr>
+                <tr>
+                    <td>Stream Protocol</td>
+                    <td>RTSP or HTTP</td>
+                    <td>RTSP (standard on Hikvision/Dahua)</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- REVENUE -->
+    <section id="revenue">
+        <div class="eyebrow">07 · Business Model</div>
+        <h2 class="stitle">Multiple revenue streams, <span class="g">SaaS-first</span></h2>
+        <p class="slead">Paki is sold as software and intelligence — not hardware. This keeps margins high and sales
+            cycles short. Four complementary revenue streams compound over time.</p>
+
+        <div class="g4 mb28">
+            <div class="suite">
+                <div class="suite-hdr">
+                    <div class="suite-icon">🔄</div>
+                    <div>
+                        <div class="suite-name" style="color:var(--paki);">SaaS Subscription</div>
+                        <div class="suite-motto">Core recurring revenue</div>
+                    </div>
+                </div>
+                <div class="suite-body">
+                    <div class="suite-desc">Monthly fee per parking site. Tiered by number of spaces and feature access.
+                        Predictable MRR with low churn due to operational dependency.</div>
+                </div>
+            </div>
+            <div class="suite">
+                <div class="suite-hdr">
+                    <div class="suite-icon">💳</div>
+                    <div>
+                        <div class="suite-name" style="color:var(--gold);">Transaction Fee</div>
+                        <div class="suite-motto">Scales with usage</div>
+                    </div>
+                </div>
+                <div class="suite-body">
+                    <div class="suite-desc">Small percentage or flat fee per completed reservation and payment. Revenue
+                        grows proportionally with platform adoption — zero extra cost to Paki.</div>
+                </div>
+            </div>
+            <div class="suite">
+                <div class="suite-hdr">
+                    <div class="suite-icon">📈</div>
+                    <div>
+                        <div class="suite-name" style="color:var(--sky);">Analytics Premium</div>
+                        <div class="suite-motto">Data as a product</div>
+                    </div>
+                </div>
+                <div class="suite-body">
+                    <div class="suite-desc">Advanced occupancy trend reports, demand forecasting, and revenue
+                        optimization dashboards sold as an add-on tier to larger operators.</div>
+                </div>
+            </div>
+            <div class="suite">
+                <div class="suite-hdr">
+                    <div class="suite-icon">🏷️</div>
+                    <div>
+                        <div class="suite-name" style="color:var(--violet);">White-Label</div>
+                        <div class="suite-motto">Enterprise scale</div>
+                    </div>
+                </div>
+                <div class="suite-body">
+                    <div class="suite-desc">Large property groups and chains can rebrand the entire platform. Higher
+                        contract value, longer commitment, and strong lock-in for enterprise customers.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-band">
+            <p>Paki's core competitive advantage is <strong>dramatically lower deployment cost</strong>. Competing
+                solutions require ground sensors ($50–150/space), smart barriers ($5,000+), and IoT hardware throughout.
+                Paki leverages existing CCTV — making the economics unmatched in the East African market.</p>
+        </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap">
+        <div class="eyebrow">08 · Development Roadmap</div>
+        <h2 class="stitle">From MVP to <span>East Africa OS</span></h2>
+        <p class="slead">Disciplined phasing. Build the essentials first, prove the model, then expand. The long-term
+            vision is a commercial smart parking operating system for the entire region.</p>
+
+        <div class="rm-wrap mb28">
+            <div class="rm-row">
+                <div class="rm-num">
+                    <div class="rm-dot" style="background:var(--pk);color:var(--paki);">1</div>
+                    <div class="rm-vline" style="background:var(--border);"></div>
+                </div>
+                <div class="rm-card">
+                    <div class="rm-head"><span class="rm-title">MVP — Pilot Site</span><span class="rm-label">Phase
+                            1</span></div>
+                    <div class="rm-goal">Prove the core loop: CCTV detection → live map → reservation → mobile money
+                        payment → operator dashboard.</div>
+                    <div class="rm-tags">
+                        <span class="rmtag" style="background:var(--pk);color:var(--paki);">CCTV Occupancy</span>
+                        <span class="rmtag" style="background:var(--gd);color:var(--gold);">Live Parking Map</span>
+                        <span class="rmtag" style="background:var(--sd);color:var(--sky);">Reservation System</span>
+                        <span class="rmtag" style="background:var(--pk);color:var(--paki);">Mobile Money</span>
+                        <span class="rmtag" style="background:var(--vd);color:var(--violet);">Operator Dashboard</span>
+                    </div>
+                    <div class="rm-focus">Recommended pilot: shopping mall or office complex. Controlled environment,
+                        existing cameras, predictable layout. Collect real performance data.</div>
+                </div>
+            </div>
+            <div class="rm-row">
+                <div class="rm-num">
+                    <div class="rm-dot" style="background:var(--gd);color:var(--gold);">2</div>
+                    <div class="rm-vline" style="background:var(--border);"></div>
+                </div>
+                <div class="rm-card">
+                    <div class="rm-head"><span class="rm-title">Multi-Site Expansion</span><span class="rm-label">Phase
+                            2</span></div>
+                    <div class="rm-goal">Onboard 5–10 properties across Dar es Salaam. Refine multi-tenant architecture,
+                        build billing automation, harden AI across varied environments.</div>
+                    <div class="rm-tags">
+                        <span class="rmtag" style="background:var(--pk);color:var(--paki);">Multi-Tenant</span>
+                        <span class="rmtag" style="background:var(--gd);color:var(--gold);">Billing Automation</span>
+                        <span class="rmtag" style="background:var(--sd);color:var(--sky);">AI Hardening</span>
+                        <span class="rmtag" style="background:var(--vd);color:var(--violet);">Analytics Depth</span>
+                    </div>
+                    <div class="rm-focus">Target: hospitals, universities, hotels. Each adds AI training data and
+                        strengthens the platform's Tanzania-specific detection quality.</div>
+                </div>
+            </div>
+            <div class="rm-row">
+                <div class="rm-num">
+                    <div class="rm-dot" style="background:var(--sd);color:var(--sky);">3</div>
+                    <div class="rm-vline" style="background:var(--border);"></div>
+                </div>
+                <div class="rm-card">
+                    <div class="rm-head"><span class="rm-title">Platform Intelligence Layer</span><span
+                            class="rm-label">Phase 3</span></div>
+                    <div class="rm-goal">Add predictive capabilities, dynamic pricing, and advanced ANPR workflows. Move
+                        from reactive to anticipatory parking management.</div>
+                    <div class="rm-tags">
+                        <span class="rmtag" style="background:var(--pk);color:var(--paki);">AI Predictions</span>
+                        <span class="rmtag" style="background:var(--gd);color:var(--gold);">Dynamic Pricing</span>
+                        <span class="rmtag" style="background:var(--sd);color:var(--sky);">ANPR Integration</span>
+                        <span class="rmtag" style="background:var(--vd);color:var(--violet);">Smart Gates</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rm-row">
+                <div class="rm-num">
+                    <div class="rm-dot" style="background:var(--vd);color:var(--violet);">4</div>
+                </div>
+                <div class="rm-card">
+                    <div class="rm-head"><span class="rm-title">East Africa Expansion</span><span class="rm-label">Phase
+                            4</span></div>
+                    <div class="rm-goal">Expand to Nairobi, Kampala, and Kigali. Platform evolves into a full commercial
+                        smart parking OS — including EV charging, fleet parking, valet, and urban mobility analytics.
+                    </div>
+                    <div class="rm-tags">
+                        <span class="rmtag" style="background:var(--pk);color:var(--paki);">Kenya · Uganda ·
+                            Rwanda</span>
+                        <span class="rmtag" style="background:var(--gd);color:var(--gold);">EV Charging</span>
+                        <span class="rmtag" style="background:var(--sd);color:var(--sky);">Fleet Management</span>
+                        <span class="rmtag" style="background:var(--vd);color:var(--violet);">Urban Mobility Data</span>
+                    </div>
+                    <div class="rm-focus">Long-term vision: Paki becomes the parking infrastructure layer for East
+                        African smart city development — from individual malls to city-wide mobility planning.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout" style="background:var(--surf);border:1px solid var(--border);">
+            <div class="callout-title" style="color:var(--ink);">🚫 Deliberately Excluded from Phase 1</div>
+            <div class="callout-body">AI occupancy predictions · Smart gates / automated barriers · Dynamic pricing
+                engine · Government/municipal integrations · Complex ANPR workflows. These are Phase 3+ features. Speed
+                and simplicity win the first customers.</div>
+        </div>
+    </section>
+
+    <!-- RESEARCH BASIS -->
+    <section id="research">
+        <div class="eyebrow">09 · Academic & Research Foundation</div>
+        <h2 class="stitle">Evidence-based <span>system design</span></h2>
+        <p class="slead">Paki is grounded in peer-reviewed research on smart parking, the Technology Acceptance Model,
+            and direct field study in Dar es Salaam.</p>
+
+        <div class="section-divider"><span>Theoretical Framework</span></div>
+        <div class="callout" style="background:var(--pk);border:1px solid rgba(27,107,74,.25);margin-bottom:24px;">
+            <div class="callout-title" style="color:var(--paki);">Technology Acceptance Model (TAM) — Davis, 1989</div>
+            <div class="callout-body">User adoption of Paki depends on two factors: <strong>Perceived
+                    Usefulness</strong> (does it help drivers find parking faster?) and <strong>Perceived Ease of
+                    Use</strong> (can drivers and attendants use it without technical training?). Every design decision
+                — from the mobile app UX to operator onboarding — is evaluated against TAM to maximise real-world
+                adoption in Tanzania.</div>
+        </div>
+
+        <div class="section-divider"><span>System Design Methodology</span></div>
+        <div class="g2 mb28">
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <div class="card-title">Waterfall Development Model</div>
+                <div class="card-desc">Sequential phases: Requirements Analysis → System Design → Implementation →
+                    Testing → Deployment. Chosen for clear upfront requirements, strong documentation, and academic
+                    project constraints.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📐</div>
+                <div class="card-title">UML Modelling (Use Case, Activity, Sequence, Class, Deployment)</div>
+                <div class="card-desc">Full UML documentation produced: use case diagram for driver/admin interactions,
+                    activity diagram for booking flow, sequence diagram for system component messaging, class diagram
+                    for data model, deployment diagram for infrastructure layout.</div>
+            </div>
+        </div>
+
+        <div class="section-divider"><span>Research Methodology</span></div>
+        <table class="data-table mb28">
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Respondents</th>
+                    <th>Sample</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Questionnaires</td>
+                    <td>Motor Vehicle Drivers (120 population)</td>
+                    <td>86</td>
+                    <td>Challenges finding parking, time lost, digital readiness</td>
+                </tr>
+                <tr>
+                    <td>Interviews</td>
+                    <td>Parking Attendants (30 population)</td>
+                    <td>21</td>
+                    <td>Current management practices, fee collection, bottlenecks</td>
+                </tr>
+                <tr>
+                    <td>Interviews</td>
+                    <td>Parking Authorities (10 population)</td>
+                    <td>7</td>
+                    <td>Planning, supervision, policy gaps</td>
+                </tr>
+                <tr>
+                    <td>Observation</td>
+                    <td>Live parking sites in Dar es Salaam</td>
+                    <td>—</td>
+                    <td>Real-world behaviour, search patterns, attendant workflows</td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);">Total population: 160 ·
+            Sample determined via Yamane Formula (1967) at 5% margin of error → n = 114 respondents</p>
+
+        <div class="section-divider" style="margin-top:32px;"><span>System Requirements</span></div>
+        <div class="g2">
+            <div>
+                <div class="eyebrow" style="margin-bottom:12px;">Functional Requirements</div>
+                <div class="feat-list">
+                    <div class="feat-row"><span class="feat-name">User registration and secure login</span><span
+                            class="feat-tag" style="background:var(--pk);color:var(--paki);">AUTH</span></div>
+                    <div class="feat-row"><span class="feat-name">Real-time parking space availability view</span><span
+                            class="feat-tag" style="background:var(--pk);color:var(--paki);">CORE</span></div>
+                    <div class="feat-row"><span class="feat-name">Location-based parking search</span><span
+                            class="feat-tag" style="background:var(--sd);color:var(--sky);">SEARCH</span></div>
+                    <div class="feat-row"><span class="feat-name">Space reservation and booking</span><span
+                            class="feat-tag" style="background:var(--pk);color:var(--paki);">BOOK</span></div>
+                    <div class="feat-row"><span class="feat-name">Automatic duration tracking</span><span
+                            class="feat-tag" style="background:var(--gd);color:var(--gold);">TRACK</span></div>
+                    <div class="feat-row"><span class="feat-name">Automatic parking charge calculation</span><span
+                            class="feat-tag" style="background:var(--gd);color:var(--gold);">BILLING</span></div>
+                    <div class="feat-row"><span class="feat-name">Admin: add/update/remove parking spaces</span><span
+                            class="feat-tag" style="background:var(--vd);color:var(--violet);">ADMIN</span></div>
+                    <div class="feat-row"><span class="feat-name">Admin: real-time occupancy monitoring</span><span
+                            class="feat-tag" style="background:var(--vd);color:var(--violet);">ADMIN</span></div>
+                    <div class="feat-row"><span class="feat-name">Usage and availability reports</span><span
+                            class="feat-tag" style="background:var(--sd);color:var(--sky);">REPORTS</span></div>
+                </div>
+            </div>
+            <div>
+                <div class="eyebrow" style="margin-bottom:12px;">Non-Functional Requirements</div>
+                <div class="feat-list">
+                    <div class="feat-row"><span class="feat-name">User-friendly interface for all skill
+                            levels</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">UX</span></div>
+                    <div class="feat-row"><span class="feat-name">Fast response time for availability
+                            queries</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">PERF</span></div>
+                    <div class="feat-row"><span class="feat-name">Data security and user privacy protection</span><span
+                            class="feat-tag" style="background:var(--rd);color:var(--red);">SECURITY</span></div>
+                    <div class="feat-row"><span class="feat-name">High availability — minimal downtime</span><span
+                            class="feat-tag" style="background:var(--gd);color:var(--gold);">RELIABILITY</span></div>
+                    <div class="feat-row"><span class="feat-name">Scalable to thousands of spaces & users</span><span
+                            class="feat-tag" style="background:var(--sd);color:var(--sky);">SCALE</span></div>
+                    <div class="feat-row"><span class="feat-name">Accurate real-time data at all times</span><span
+                            class="feat-tag" style="background:var(--pk);color:var(--paki);">ACCURACY</span></div>
+                    <div class="feat-row"><span class="feat-name">Compatible with mobile and web platforms</span><span
+                            class="feat-tag" style="background:var(--vd);color:var(--violet);">COMPAT</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div
+            style="font-size:14px;font-weight:800;font-family:'League Spartan',sans-serif;color:var(--ink);margin-bottom:8px;">
+            <span style="color:var(--paki);">Paki</span> · Smart Parking Platform</div>
+        Motor Vehicle Digital Parking Space Optimization System · Kampala International University in Tanzania · June
+        2026<br />
+        Godfrey Saidi Maneno · BCS/31043/2301/DT · Dar es Salaam, Tanzania
+    </footer>
+
+    <script>
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id], div[id]');
+        const navLinks = document.querySelectorAll('.nl');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('on'));
+                    const active = document.querySelector(`.nl[href="#${e.target.id}"]`);
+                    if (active) active.classList.add('on');
+                }
+            });
+        }, { threshold: 0.3 });
+        sections.forEach(s => observer.observe(s));
+        document.querySelector('.nl[href="#hero"]').classList.add('on');
+    </script>
+</body>
+
+</html>

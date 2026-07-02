@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Paki — Developer Reference · Engineering Docs</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0E1117;
+            --surf: #141820;
+            --card: #1A2030;
+            --card2: #1E2538;
+            --border: #252D3D;
+            --border2: #303A50;
+            --paki: #22C574;
+            --pk: rgba(34, 197, 116, .10);
+            --pkg: rgba(34, 197, 116, .20);
+            --gold: #F59E0B;
+            --gd: rgba(245, 158, 11, .10);
+            --sky: #38BDF8;
+            --sd: rgba(56, 189, 248, .10);
+            --red: #F87171;
+            --rd: rgba(248, 113, 113, .10);
+            --violet: #A78BFA;
+            --vd: rgba(167, 139, 250, .10);
+            --orange: #FB923C;
+            --od: rgba(251, 146, 60, .10);
+            --pink: #F472B6;
+            --pd: rgba(244, 114, 182, .10);
+            --ink: #F0F4FF;
+            --text: #C8D0E0;
+            --muted: #5A6480;
+            --muted2: #8892A8;
+            --code-bg: #111827;
+            --code-border: #1F2937;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'League Spartan', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            letter-spacing: -0.01em;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border2);
+            border-radius: 3px;
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(14, 17, 23, .96);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 36px;
+            overflow-x: auto;
+            gap: 0;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 28px;
+            flex-shrink: 0;
+            padding: 12px 0;
+        }
+
+        .nav-brand-name {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: -0.03em;
+        }
+
+        .nav-brand-name span {
+            color: var(--paki);
+        }
+
+        .nav-brand-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: rgba(34, 197, 116, .15);
+            color: var(--paki);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(34, 197, 116, .3);
+            text-transform: uppercase;
+        }
+
+        .nl {
+            padding: 13px 14px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .4px;
+            color: var(--muted2);
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: .2s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nl:hover {
+            color: var(--ink);
+        }
+
+        .nl.on {
+            color: var(--paki);
+            border-bottom-color: var(--paki);
+        }
+
+        /* HERO */
+        #hero {
+            min-height: 72vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 72px 36px 56px;
+            max-width: 100%;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hbg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 5% 65%, rgba(34, 197, 116, .07) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 35% at 92% 15%, rgba(56, 189, 248, .05) 0%, transparent 55%),
+                radial-gradient(ellipse 30% 30% at 55% 95%, rgba(167, 139, 250, .04) 0%, transparent 50%);
+        }
+
+        .hgrid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(255, 255, 255, .015) 47px, rgba(255, 255, 255, .015) 48px),
+                repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(255, 255, 255, .015) 47px, rgba(255, 255, 255, .015) 48px);
+            pointer-events: none;
+        }
+
+        .hin {
+            position: relative;
+            max-width: 1080px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hsuper {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: var(--paki);
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hh1 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: clamp(28px, 4.5vw, 54px);
+            font-weight: 900;
+            color: var(--ink);
+            line-height: 1.04;
+            margin-bottom: 10px;
+        }
+
+        .hh1 em {
+            color: var(--paki);
+            font-style: normal;
+        }
+
+        .hh1 .b {
+            color: var(--sky);
+        }
+
+        .hh1 .v {
+            color: var(--violet);
+        }
+
+        .hmeta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--muted2);
+            margin-bottom: 22px;
+            letter-spacing: .5px;
+        }
+
+        .hdesc {
+            max-width: 700px;
+            font-size: 15px;
+            line-height: 1.85;
+            color: var(--muted2);
+            font-weight: 300;
+            margin-bottom: 30px;
+            border-left: 3px solid var(--paki);
+            padding-left: 18px;
+        }
+
+        .hpills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .hpill {
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: 1px solid;
+        }
+
+        .hp-a {
+            background: var(--pk);
+            color: var(--paki);
+            border-color: rgba(34, 197, 116, .3);
+        }
+
+        .hp-b {
+            background: var(--sd);
+            color: var(--sky);
+            border-color: rgba(56, 189, 248, .3);
+        }
+
+        .hp-c {
+            background: var(--vd);
+            color: var(--violet);
+            border-color: rgba(167, 139, 250, .3);
+        }
+
+        .hp-d {
+            background: var(--gd);
+            color: var(--gold);
+            border-color: rgba(245, 158, 11, .3);
+        }
+
+        .hp-e {
+            background: var(--od);
+            color: var(--orange);
+            border-color: rgba(251, 146, 60, .3);
+        }
+
+        .hstats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            max-width: 860px;
+        }
+
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .statn {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--paki);
+        }
+
+        .statn.b {
+            color: var(--sky);
+        }
+
+        .statn.v {
+            color: var(--violet);
+        }
+
+        .statn.g {
+            color: var(--gold);
+        }
+
+        .statn.o {
+            color: var(--orange);
+        }
+
+        .statl {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 56px 36px;
+            max-width: 1080px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .stitle {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .stitle span {
+            color: var(--paki);
+        }
+
+        .stitle .b {
+            color: var(--sky);
+        }
+
+        .stitle .v {
+            color: var(--violet);
+        }
+
+        .stitle .g {
+            color: var(--gold);
+        }
+
+        .stitle .o {
+            color: var(--orange);
+        }
+
+        .slead {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--muted2);
+            font-weight: 300;
+            max-width: 720px;
+            margin-bottom: 32px;
+        }
+
+        .mb28 {
+            margin-bottom: 28px;
+        }
+
+        .mb16 {
+            margin-bottom: 16px;
+        }
+
+        .mt24 {
+            margin-top: 24px;
+        }
+
+        .mt32 {
+            margin-top: 32px;
+        }
+
+        /* GRIDS */
+        .g2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .g3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+        }
+
+        .g4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            transition: border-color .2s;
+        }
+
+        .card:hover {
+            border-color: var(--border2);
+        }
+
+        .card-icon {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 5px;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: var(--muted2);
+            line-height: 1.6;
+        }
+
+        /* CODE BLOCKS */
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        pre code {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #ABB2BF;
+            background: none;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        .code-label {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .kw {
+            color: #C678DD;
+        }
+
+        .fn {
+            color: #61AFEF;
+        }
+
+        .str {
+            color: #98C379;
+        }
+
+        .num {
+            color: #D19A66;
+        }
+
+        .cmt {
+            color: #5C6370;
+            font-style: italic;
+        }
+
+        .cls {
+            color: #E5C07B;
+        }
+
+        .op {
+            color: #56B6C2;
+        }
+
+        .key {
+            color: #E06C75;
+        }
+
+        .punc {
+            color: #ABB2BF;
+        }
+
+        .typ {
+            color: #56B6C2;
+        }
+
+        .dec {
+            color: #D19A66;
+        }
+
+        .grn {
+            color: var(--paki);
+        }
+
+        .bl {
+            color: var(--sky);
+        }
+
+        /* INLINE CODE */
+        code {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            background: rgba(34, 197, 116, .08);
+            color: var(--paki);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(34, 197, 116, .15);
+        }
+
+        pre code {
+            background: none;
+            border: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        /* DIVIDER */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            margin-top: 8px;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .section-divider span {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: var(--muted);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* TABLES */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .data-table th {
+            padding: 10px 16px;
+            background: var(--surf);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 10px 16px;
+            font-size: 12px;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:nth-child(even) td {
+            background: rgba(255, 255, 255, .015);
+        }
+
+        .data-table td:first-child {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        /* SERVICE CARDS */
+        .svc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .svc-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .svc-head {
+            padding: 12px 14px 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .svc-name {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .svc-port {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        .svc-body {
+            padding: 10px 14px;
+        }
+
+        .svc-dep {
+            font-size: 11px;
+            color: var(--muted2);
+            line-height: 1.5;
+        }
+
+        .svc-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .stag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* CALLOUT */
+        .callout {
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+        }
+
+        .callout-title {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .callout-body {
+            font-size: 12px;
+            color: var(--muted2);
+            line-height: 1.7;
+        }
+
+        /* FEAT LIST */
+        .feat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .feat-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            padding: 8px 13px;
+            background: var(--surf);
+            border-radius: 7px;
+            border: 1px solid var(--border);
+        }
+
+        .feat-name {
+            font-size: 12px;
+            color: var(--ink);
+        }
+
+        .feat-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 3px;
+        }
+
+        /* ENV TABLE */
+        .env-block {
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .env-row {
+            display: grid;
+            grid-template-columns: 220px 1fr 120px;
+            align-items: center;
+            padding: 9px 16px;
+            border-bottom: 1px solid var(--code-border);
+        }
+
+        .env-row:last-child {
+            border-bottom: none;
+        }
+
+        .env-row:nth-child(odd) {
+            background: rgba(255, 255, 255, .012);
+        }
+
+        .env-key {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--sky);
+        }
+
+        .env-val {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--str, #98C379);
+        }
+
+        .env-note {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        /* DB SCHEMA */
+        .schema-table {
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .schema-header {
+            padding: 10px 16px;
+            background: rgba(34, 197, 116, .06);
+            border-bottom: 1px solid var(--code-border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .schema-name {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--paki);
+        }
+
+        .schema-desc {
+            font-size: 11px;
+            color: var(--muted2);
+        }
+
+        .schema-row {
+            display: grid;
+            grid-template-columns: 150px 100px 80px 1fr;
+            padding: 7px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, .04);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+        }
+
+        .schema-row:last-child {
+            border-bottom: none;
+        }
+
+        .schema-col {
+            color: var(--sky);
+        }
+
+        .schema-type {
+            color: var(--gold);
+        }
+
+        .schema-constraint {
+            color: var(--orange);
+            font-size: 9px;
+        }
+
+        .schema-note {
+            color: var(--muted2);
+            font-family: 'League Spartan', sans-serif;
+            font-size: 11px;
+        }
+
+        /* ENDPOINT CARDS */
+        .ep-block {
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .ep-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--code-border);
+        }
+
+        .ep-method {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 4px;
+            min-width: 52px;
+            text-align: center;
+        }
+
+        .ep-get {
+            background: rgba(34, 197, 116, .15);
+            color: var(--paki);
+        }
+
+        .ep-post {
+            background: rgba(56, 189, 248, .15);
+            color: var(--sky);
+        }
+
+        .ep-put {
+            background: rgba(245, 158, 11, .15);
+            color: var(--gold);
+        }
+
+        .ep-del {
+            background: rgba(248, 113, 113, .15);
+            color: var(--red);
+        }
+
+        .ep-patch {
+            background: rgba(167, 139, 250, .15);
+            color: var(--violet);
+        }
+
+        .ep-path {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--ink);
+        }
+
+        .ep-desc {
+            font-size: 11px;
+            color: var(--muted2);
+            margin-left: auto;
+        }
+
+        .ep-auth {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-left: 8px;
+        }
+
+        .ep-jwt {
+            background: rgba(167, 139, 250, .12);
+            color: var(--violet);
+            border: 1px solid rgba(167, 139, 250, .2);
+        }
+
+        .ep-pub {
+            background: rgba(34, 197, 116, .08);
+            color: var(--paki);
+            border: 1px solid rgba(34, 197, 116, .15);
+        }
+
+        /* ARCH BLOCK */
+        .arch-block {
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 12px;
+            padding: 24px 28px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11.5px;
+            color: #ABB2BF;
+            line-height: 2;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .ac {
+            color: var(--paki);
+        }
+
+        .adim {
+            color: #3E4A5A;
+        }
+
+        .ahl {
+            color: var(--gold);
+        }
+
+        .ab {
+            color: var(--sky);
+        }
+
+        .av {
+            color: var(--violet);
+        }
+
+        /* PIPELINE */
+        .pipeline {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            overflow-x: auto;
+            margin-bottom: 24px;
+        }
+
+        .pipe-step {
+            flex: 1;
+            min-width: 120px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 12px;
+            text-align: center;
+            position: relative;
+        }
+
+        .pipe-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: var(--muted);
+            font-weight: 700;
+            z-index: 1;
+        }
+
+        .pipe-icon {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .pipe-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--paki);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .pipe-sub {
+            font-size: 11px;
+            color: var(--muted2);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 28px 36px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* ANIMATIONS */
+        @keyframes up {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .hin>* {
+            animation: up .6s ease both;
+        }
+
+        .hsuper {
+            animation-delay: .0s
+        }
+
+        .hh1 {
+            animation-delay: .07s
+        }
+
+        .hmeta {
+            animation-delay: .13s
+        }
+
+        .hdesc {
+            animation-delay: .18s
+        }
+
+        .hpills {
+            animation-delay: .24s
+        }
+
+        .hstats {
+            animation-delay: .30s
+        }
+
+        @media(max-width:700px) {
+
+            .hstats,
+            .svc-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .g2,
+            .g3,
+            .g4 {
+                grid-template-columns: 1fr;
+            }
+
+            .schema-row,
+            .env-row {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 40px 20px;
+            }
+
+            #hero {
+                padding: 48px 20px 36px;
+            }
+
+            nav {
+                padding: 0 16px;
+            }
+
+            .pipeline {
+                flex-direction: column;
+            }
+
+            .pipe-step:not(:last-child)::after {
+                content: '↓';
+                right: auto;
+                left: 50%;
+                top: auto;
+                bottom: -18px;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-brand">
+            <div class="nav-brand-name"><span>Paki</span></div>
+            <div class="nav-brand-badge">Dev Reference</div>
+        </div>
+        <a class="nl on" href="#hero">Overview</a>
+        <a class="nl" href="#stack">Tech Stack</a>
+        <a class="nl" href="#services">Services</a>
+        <a class="nl" href="#api">API Endpoints</a>
+        <a class="nl" href="#database">Database</a>
+        <a class="nl" href="#cv">CV Engine</a>
+        <a class="nl" href="#realtime">Realtime</a>
+        <a class="nl" href="#payments">Payments</a>
+        <a class="nl" href="#mobile">Mobile</a>
+        <a class="nl" href="#infra">Infrastructure</a>
+        <a class="nl" href="#security">Security</a>
+        <a class="nl" href="#setup">Local Setup</a>
+    </nav>
+
+    <!-- HERO -->
+    <div id="hero">
+        <div class="hbg"></div>
+        <div class="hgrid"></div>
+        <div class="hin">
+            <div class="hsuper">Developer Reference · v1.0.0 · Internal Engineering Docs</div>
+            <h1 class="hh1">
+                <em>Paki</em> Engineering<br />
+                <span class="b">Stack, APIs</span> &amp; <span class="v">Architecture</span>
+            </h1>
+            <div class="hmeta">Monorepo · NestJS · Python · Flutter · PostgreSQL · Redis · Docker</div>
+            <p class="hdesc">
+                Complete technical reference for the Paki Smart Parking Platform.
+                Covers service architecture, API contracts, database schema, CV pipeline,
+                realtime engine, payment flows, mobile app structure, and deployment configuration.
+            </p>
+            <div class="hpills">
+                <span class="hpill hp-a">8 Microservices</span>
+                <span class="hpill hp-b">REST + WebSocket</span>
+                <span class="hpill hp-c">YOLOv8 Edge AI</span>
+                <span class="hpill hp-d">Flutter Mobile</span>
+                <span class="hpill hp-e">Docker Compose</span>
+            </div>
+            <div class="hstats">
+                <div class="stat">
+                    <div class="statn">NestJS</div>
+                    <div class="statl">Primary API framework (TypeScript)</div>
+                </div>
+                <div class="stat">
+                    <div class="statn b">Python</div>
+                    <div class="statl">CV & AI inference services</div>
+                </div>
+                <div class="stat">
+                    <div class="statn v">PG + Redis</div>
+                    <div class="statl">Persistence + realtime state</div>
+                </div>
+                <div class="stat">
+                    <div class="statn g">Flutter</div>
+                    <div class="statl">Cross-platform mobile app</div>
+                </div>
+                <div class="stat">
+                    <div class="statn o">Next.js</div>
+                    <div class="statl">Operator web dashboard</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TECH STACK -->
+    <section id="stack">
+        <div class="eyebrow">01 · Technology Stack</div>
+        <h2 class="stitle">Full stack <span>reference</span></h2>
+        <p class="slead">Every technology decision in Paki is deliberate — optimized for Tanzania's bandwidth
+            constraints, local developer ecosystem, and production reliability.</p>
+
+        <div class="section-divider"><span>Backend</span></div>
+        <table class="data-table mb28">
+            <thead>
+                <tr>
+                    <th>Layer</th>
+                    <th>Technology</th>
+                    <th>Version</th>
+                    <th>Purpose</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>API Framework</td>
+                    <td>NestJS</td>
+                    <td>^10.x</td>
+                    <td>All backend microservices</td>
+                    <td>Modular, TypeScript-first, decorator-driven DI</td>
+                </tr>
+                <tr>
+                    <td>Language</td>
+                    <td>TypeScript</td>
+                    <td>^5.x</td>
+                    <td>All Node services</td>
+                    <td>Strict mode enabled project-wide</td>
+                </tr>
+                <tr>
+                    <td>AI / CV Service</td>
+                    <td>Python + FastAPI</td>
+                    <td>3.11 / 0.104</td>
+                    <td>CCTV inference, occupancy detection</td>
+                    <td>Async ASGI, Pydantic v2 validation</td>
+                </tr>
+                <tr>
+                    <td>Primary DB</td>
+                    <td>PostgreSQL</td>
+                    <td>15.x</td>
+                    <td>All persistent data</td>
+                    <td>With pgvector extension for future ML features</td>
+                </tr>
+                <tr>
+                    <td>ORM</td>
+                    <td>TypeORM</td>
+                    <td>^0.3.x</td>
+                    <td>Entity mapping, migrations</td>
+                    <td>Entities per service, shared migrations runner</td>
+                </tr>
+                <tr>
+                    <td>Realtime / Cache</td>
+                    <td>Redis</td>
+                    <td>7.x</td>
+                    <td>Slot state, pub/sub, job queues</td>
+                    <td>Redis Streams for event sourcing (Phase 2)</td>
+                </tr>
+                <tr>
+                    <td>Message Broker</td>
+                    <td>RabbitMQ</td>
+                    <td>3.12</td>
+                    <td>Inter-service async events</td>
+                    <td>AMQP 0-9-1, durable queues</td>
+                </tr>
+                <tr>
+                    <td>File Storage</td>
+                    <td>MinIO (S3-compatible)</td>
+                    <td>latest</td>
+                    <td>Frames, receipts, reports</td>
+                    <td>Swap for Hetzner Object Storage in prod</td>
+                </tr>
+                <tr>
+                    <td>Validation</td>
+                    <td>class-validator + zod</td>
+                    <td>latest</td>
+                    <td>DTO and schema validation</td>
+                    <td>class-validator for NestJS, zod in Python</td>
+                </tr>
+                <tr>
+                    <td>API Docs</td>
+                    <td>Swagger / OpenAPI 3.1</td>
+                    <td>auto</td>
+                    <td>Auto-generated from decorators</td>
+                    <td>Available at <code>/api/docs</code> per service</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-divider"><span>Frontend & Mobile</span></div>
+        <table class="data-table mb28">
+            <thead>
+                <tr>
+                    <th>Layer</th>
+                    <th>Technology</th>
+                    <th>Version</th>
+                    <th>Purpose</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Mobile App</td>
+                    <td>Flutter</td>
+                    <td>^3.19</td>
+                    <td>Driver-facing iOS + Android app</td>
+                    <td>Dart 3, Riverpod state management</td>
+                </tr>
+                <tr>
+                    <td>State Management</td>
+                    <td>Riverpod</td>
+                    <td>^2.x</td>
+                    <td>App-wide state, async data</td>
+                    <td>flutter_riverpod + hooks_riverpod</td>
+                </tr>
+                <tr>
+                    <td>HTTP Client</td>
+                    <td>Dio</td>
+                    <td>^5.x</td>
+                    <td>API requests, interceptors</td>
+                    <td>Auth token injection, retry logic</td>
+                </tr>
+                <tr>
+                    <td>WebSockets</td>
+                    <td>web_socket_channel</td>
+                    <td>^2.x</td>
+                    <td>Live slot updates</td>
+                    <td>Reconnect logic with exponential backoff</td>
+                </tr>
+                <tr>
+                    <td>Maps</td>
+                    <td>mapbox_maps_flutter</td>
+                    <td>^1.x</td>
+                    <td>Parking discovery map</td>
+                    <td>Offline tile caching for low-connectivity</td>
+                </tr>
+                <tr>
+                    <td>Payments UI</td>
+                    <td>Custom + url_launcher</td>
+                    <td>—</td>
+                    <td>Mobile money deep-links</td>
+                    <td>Opens M-Pesa / Airtel payment prompts</td>
+                </tr>
+                <tr>
+                    <td>Operator Dashboard</td>
+                    <td>Next.js</td>
+                    <td>^14.x (App Router)</td>
+                    <td>Web-based admin + analytics</td>
+                    <td>Server components for initial data load</td>
+                </tr>
+                <tr>
+                    <td>Styling</td>
+                    <td>Tailwind CSS</td>
+                    <td>^3.x</td>
+                    <td>Dashboard UI</td>
+                    <td>shadcn/ui component library</td>
+                </tr>
+                <tr>
+                    <td>Charts</td>
+                    <td>Recharts</td>
+                    <td>^2.x</td>
+                    <td>Occupancy & revenue analytics</td>
+                    <td>Lazy-loaded, responsive containers</td>
+                </tr>
+                <tr>
+                    <td>Dashboard State</td>
+                    <td>Zustand</td>
+                    <td>^4.x</td>
+                    <td>Client-side UI state</td>
+                    <td>TanStack Query for server state</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-divider"><span>Edge AI (On-Premises)</span></div>
+        <table class="data-table mb28">
+            <thead>
+                <tr>
+                    <th>Library</th>
+                    <th>Version</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ultralytics (YOLOv8)</td>
+                    <td>^8.x</td>
+                    <td>Vehicle detection model — CPU-optimised export</td>
+                </tr>
+                <tr>
+                    <td>OpenCV (cv2)</td>
+                    <td>^4.9</td>
+                    <td>RTSP stream capture, frame pre-processing, polygon intersection</td>
+                </tr>
+                <tr>
+                    <td>ONNX Runtime</td>
+                    <td>^1.17</td>
+                    <td>Cross-platform model inference (fallback when TensorRT unavailable)</td>
+                </tr>
+                <tr>
+                    <td>TensorRT</td>
+                    <td>^8.6 (optional)</td>
+                    <td>GPU-accelerated inference on NVIDIA edge devices</td>
+                </tr>
+                <tr>
+                    <td>numpy / Pillow</td>
+                    <td>latest</td>
+                    <td>Frame manipulation, image normalization</td>
+                </tr>
+                <tr>
+                    <td>paho-mqtt / httpx</td>
+                    <td>latest</td>
+                    <td>Publish slot state updates to cloud API</td>
+                </tr>
+                <tr>
+                    <td>Docker</td>
+                    <td>^25.x</td>
+                    <td>Edge agent container — one-command deployment on any Linux PC</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-divider"><span>DevOps & Tooling</span></div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Tool</th>
+                    <th>Version</th>
+                    <th>Use</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Docker + Compose</td>
+                    <td>^25.x / ^2.24</td>
+                    <td>Local dev environment, production containers</td>
+                </tr>
+                <tr>
+                    <td>GitHub Actions</td>
+                    <td>—</td>
+                    <td>CI/CD pipelines per service</td>
+                </tr>
+                <tr>
+                    <td>Jest + Supertest</td>
+                    <td>^29.x</td>
+                    <td>Unit and e2e testing for Node services</td>
+                </tr>
+                <tr>
+                    <td>pytest + httpx</td>
+                    <td>^8.x / ^0.26</td>
+                    <td>Testing Python CV and FastAPI services</td>
+                </tr>
+                <tr>
+                    <td>ESLint + Prettier</td>
+                    <td>latest</td>
+                    <td>Code style enforcement (TypeScript)</td>
+                </tr>
+                <tr>
+                    <td>Husky + lint-staged</td>
+                    <td>latest</td>
+                    <td>Pre-commit hooks — lint + test gate</td>
+                </tr>
+                <tr>
+                    <td>Terraform</td>
+                    <td>^1.7</td>
+                    <td>Infrastructure as Code for cloud resources</td>
+                </tr>
+                <tr>
+                    <td>Prometheus + Grafana</td>
+                    <td>latest</td>
+                    <td>Service metrics, alerting, dashboards</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="eyebrow">02 · Microservices Architecture</div>
+        <h2 class="stitle">8 <span>independent services</span>, one platform</h2>
+        <p class="slead">Each service owns its data, exposes a REST API, and communicates asynchronously via RabbitMQ.
+            The <code>api-gateway</code> is the single entry point for all clients.</p>
+
+        <div class="arch-block mb28">
+            <span class="adim"> ┌───────────────────────────────┐</span>
+            <span class="adim"> │ </span><span class="ahl">API GATEWAY</span><span class="adim"> │</span>
+            <span class="adim"> │ </span><span class="ac">:3000 NestJS + JWT</span><span class="adim"> │</span>
+            <span class="adim"> └──────────────┬────────────────┘</span>
+            <span class="adim"> │ HTTP / gRPC</span>
+            <span class="adim"> ┌──────────┬──────────┬──────────┼──────────┬──────────┬──────────┬──────────┐</span>
+            <span class="adim"> ▼ ▼ ▼ ▼ ▼ ▼ ▼ ▼</span>
+            <span class="ac"> auth-svc tenant-svc parking-svc cv-svc reserv-svc payment-svc notif-svc analyt-svc</span>
+            <span class="adim"> :3001 :3002 :3003 :8000 :3004 :3005 :3006 :3007</span>
+            <span class="adim"> postgres postgres postgres+ postgres postgres postgres redis postgres</span>
+            <span class="adim"> redis redis redis (ext APIs) +smtp</span>
+            <span class="adim"> │</span>
+            <span class="ab"> RabbitMQ event bus</span>
+            <span class="adim"> (slot.updated · reservation.created · payment.confirmed)</span>
+        </div>
+
+        <div class="svc-grid">
+            <div class="svc-card">
+                <div class="svc-head">
+                    <div class="svc-name" style="color:var(--paki);">auth-service</div>
+                    <div class="svc-port">:3001 · NestJS</div>
+                </div>
+                <div class="svc-body">
+                    <div class="svc-dep">JWT issuance, refresh tokens, tenant-scoped sessions, password hashing
+                        (bcrypt), RBAC guard</div>
+                    <div class="svc-tags">
+                        <span class="stag" style="background:var(--pk);color:var(--paki);">JWT</span>
+                        <span class="stag" style="background:var(--sd);color:var(--sky);">RBAC</span>
+                        <span class="stag" style="background:var(--vd);color:var(--violet);">bcrypt</span>
+                    </div>
+                </div>
+            </div>
+            <div class="svc-card">
+                <div class="svc-head">
+                    <div class="svc-name" style="color:var(--sky);">tenant-service</div>
+                    <div class="svc-port">:3002 · NestJS</div>
+                </div>
+                <div class="svc-body">
+                    <div class="svc-dep">Property onboarding, config, camera registration, zone management, staff
+                        accounts, billing metadata</div>
+                    <div class="svc-tags">
+                        <span class="stag" style="background:var(--sd);color:var(--sky);">Multi-tenant</span>
+                        <span class="stag" style="background:var(--gd);color:var(--gold);">Config</span>
+                    </div>
+                </div>
+            </div>
+            <div class="svc-card">
+                <div class="svc-head">
+                    <div class="svc-name" style="color:var(--gold);">parking-service</div>
+                    <div class="svc-port">:3003 · NestJS</div>
+                </div>
+                <div class="svc-body">
+                    <div class="svc-dep">Slot state machine, availability engine, polygon config, Redis pub/sub,
+                        overstay timers</div>
+                    <div class="svc-tags">
+                        <span class="stag" style="background:var(--gd);color:var(--gold);">State</span>
+                        <span class="stag" style="background:var(--pk);color:var(--paki);">Redis</span>
+                    </div>
+                </div>
+            </div>
+            <div class="svc-card">
+                <div class="svc-head">
+                    <div class="svc-name" style="color:var(--orange);">cv-service</div>
+                    <div class="svc-port">:8000 · FastAPI</div>
+                </div>
+                <div class="svc-body">
+                    <div class="svc-dep">RTSP stream consumer, YOLOv8 inference, polygon intersection, confidence
+                        filtering, event emit</div>
+                    <div class="svc-tags">
+                        <span class="stag" style="background:var(--od);color:var(--orange);">Python</span>
+                        <span class="stag" style="background:var(--gd);color:var(--gold);">YOLO</span>
+                    </div>
+                </div>
+            </div>
+            <div class="svc-card">
+                <div class="svc-head">
+                    <div class="svc-name" style="color:var(--violet);">reservation-service</div>
+                    <div class="svc-port">:3004 · NestJS</div>
+                </div>
+                <div class="svc-body">
+                    <div class="svc-dep">Booking lifecycle, slot locking (Redis), QR code generation, expiry cron,
+                        cancellation flows</div>
+                    <div class="svc-tags">
+                        <span class="stag" style="background:var(--vd);color:var(--violet);">Booking</span>
+                        <span class="stag" style="background:var(--pk);color:var(--paki);">QR</span>
+                    </div>
+                </div>
+            </div>
+            <div class="svc-card">
+                <div class="svc-head">
+                    <div class="svc-name" style="color:var(--red);">payment-service</div>
+                    <div class="svc-port">:3005 · NestJS</div>
+                </div>
+                <div class="svc-body">
+                    <div class="svc-dep">Mobile money via Selcom/AzamPay/Pesapal, transaction ledger, webhook
+                        processing, refund flows</div>
+                    <div class="svc-tags">
+                        <span class="stag" style="background:var(--rd);color:var(--red);">M-Pesa</span>
+                        <span class="stag" style="background:var(--rd);color:var(--red);">Webhook</span>
+                    </div>
+                </div>
+            </div>
+            <div class="svc-card">
+                <div class="svc-head">
+                    <div class="svc-name" style="color:var(--pink);">notification-service</div>
+                    <div class="svc-port">:3006 · NestJS</div>
+                </div>
+                <div class="svc-body">
+                    <div class="svc-dep">Push (FCM/APNs), SMS (Africa's Talking), in-app alerts, overstay warnings,
+                        booking confirmations</div>
+                    <div class="svc-tags">
+                        <span class="stag" style="background:var(--pd);color:var(--pink);">FCM</span>
+                        <span class="stag" style="background:var(--pd);color:var(--pink);">SMS</span>
+                    </div>
+                </div>
+            </div>
+            <div class="svc-card">
+                <div class="svc-head">
+                    <div class="svc-name" style="color:var(--muted2);">analytics-service</div>
+                    <div class="svc-port">:3007 · NestJS</div>
+                </div>
+                <div class="svc-body">
+                    <div class="svc-dep">Occupancy trends, revenue reports, peak-hour analysis, per-tenant aggregations,
+                        export endpoints</div>
+                    <div class="svc-tags">
+                        <span class="stag" style="background:var(--surf);color:var(--muted2);">Reports</span>
+                        <span class="stag" style="background:var(--surf);color:var(--muted2);">Trends</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"><span>Monorepo Structure</span></div>
+        <pre><code><span class="cmt"># paki/ — Turborepo monorepo</span>
+<span class="cls">paki/</span>
+<span class="op">├──</span> <span class="cls">apps/</span>
+<span class="op">│   ├──</span> <span class="fn">api-gateway/</span>          <span class="cmt"># NestJS — routes, auth middleware, rate limiting</span>
+<span class="op">│   ├──</span> <span class="fn">auth-service/</span>         <span class="cmt"># NestJS — JWT, sessions, RBAC</span>
+<span class="op">│   ├──</span> <span class="fn">tenant-service/</span>       <span class="cmt"># NestJS — property & config management</span>
+<span class="op">│   ├──</span> <span class="fn">parking-service/</span>      <span class="cmt"># NestJS — slot state engine</span>
+<span class="op">│   ├──</span> <span class="fn">cv-service/</span>           <span class="cmt"># Python FastAPI — YOLO inference</span>
+<span class="op">│   ├──</span> <span class="fn">reservation-service/</span>  <span class="cmt"># NestJS — booking lifecycle</span>
+<span class="op">│   ├──</span> <span class="fn">payment-service/</span>      <span class="cmt"># NestJS — mobile money integration</span>
+<span class="op">│   ├──</span> <span class="fn">notification-service/</span> <span class="cmt"># NestJS — push, SMS, in-app</span>
+<span class="op">│   ├──</span> <span class="fn">analytics-service/</span>    <span class="cmt"># NestJS — reporting engine</span>
+<span class="op">│   ├──</span> <span class="fn">dashboard/</span>            <span class="cmt"># Next.js 14 — operator web UI</span>
+<span class="op">│   └──</span> <span class="fn">mobile/</span>               <span class="cmt"># Flutter — driver mobile app</span>
+<span class="op">├──</span> <span class="cls">packages/</span>
+<span class="op">│   ├──</span> <span class="fn">shared-types/</span>         <span class="cmt"># Shared TypeScript interfaces & DTOs</span>
+<span class="op">│   ├──</span> <span class="fn">shared-utils/</span>         <span class="cmt"># Shared utilities (date, money, format)</span>
+<span class="op">│   └──</span> <span class="fn">eslint-config/</span>        <span class="cmt"># Shared lint config</span>
+<span class="op">├──</span> <span class="cls">infra/</span>
+<span class="op">│   ├──</span> <span class="fn">terraform/</span>            <span class="cmt"># IaC for cloud resources</span>
+<span class="op">│   ├──</span> <span class="fn">docker/</span>               <span class="cmt"># Dockerfiles per service</span>
+<span class="op">│   └──</span> <span class="fn">k8s/</span>                  <span class="cmt"># Kubernetes manifests (Phase 2)</span>
+<span class="op">├──</span> <span class="fn">docker-compose.yml</span>        <span class="cmt"># Full local dev stack</span>
+<span class="op">└──</span> <span class="fn">turbo.json</span>                <span class="cmt"># Turborepo pipeline config</span>
+  <div class="code-label">STRUCTURE</div></code></pre>
+    </section>
+
+    <!-- API ENDPOINTS -->
+    <section id="api">
+        <div class="eyebrow">03 · API Reference</div>
+        <h2 class="stitle">REST endpoints & <span class="b">contracts</span></h2>
+        <p class="slead">All services expose REST APIs under <code>/api/v1</code>. The API Gateway handles auth,
+            routing, and rate limiting. JWT required on protected routes (<code>Bearer token</code>).</p>
+
+        <div class="section-divider"><span>Auth Service · :3001</span></div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/auth/register</span><span class="ep-auth ep-pub">PUBLIC</span><span
+                    class="ep-desc">Register new driver account</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/auth/login</span><span class="ep-auth ep-pub">PUBLIC</span><span
+                    class="ep-desc">Returns access + refresh JWT pair</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/auth/refresh</span><span class="ep-auth ep-pub">PUBLIC</span><span
+                    class="ep-desc">Exchange refresh token for new access token</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/auth/logout</span><span class="ep-auth ep-jwt">JWT</span><span
+                    class="ep-desc">Invalidate refresh token</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-get">GET</span><span
+                    class="ep-path">/api/v1/auth/me</span><span class="ep-auth ep-jwt">JWT</span><span
+                    class="ep-desc">Current user profile</span></div>
+        </div>
+
+        <div class="section-divider"><span>Parking Service · :3003</span></div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-get">GET</span><span
+                    class="ep-path">/api/v1/parking/lots</span><span class="ep-auth ep-pub">PUBLIC</span><span
+                    class="ep-desc">List all lots with live availability count</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-get">GET</span><span
+                    class="ep-path">/api/v1/parking/lots/:lotId</span><span class="ep-auth ep-pub">PUBLIC</span><span
+                    class="ep-desc">Lot detail + all slot statuses</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-get">GET</span><span
+                    class="ep-path">/api/v1/parking/lots/:lotId/slots</span><span
+                    class="ep-auth ep-pub">PUBLIC</span><span class="ep-desc">All slots with live AVAILABLE / OCCUPIED /
+                    RESERVED status</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-get">GET</span><span
+                    class="ep-path">/api/v1/parking/lots/nearby?lat=&lng=&radius=</span><span
+                    class="ep-auth ep-pub">PUBLIC</span><span class="ep-desc">Geospatial search — lots within radius
+                    (km)</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/parking/lots</span><span class="ep-auth ep-jwt">JWT · ADMIN</span><span
+                    class="ep-desc">Create new parking lot (tenant admin only)</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/parking/lots/:lotId/slots</span><span class="ep-auth ep-jwt">JWT ·
+                    ADMIN</span><span class="ep-desc">Add slot with polygon definition</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-put">PUT</span><span
+                    class="ep-path">/api/v1/parking/slots/:slotId/polygon</span><span class="ep-auth ep-jwt">JWT ·
+                    ADMIN</span><span class="ep-desc">Update slot polygon coordinates</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/parking/slots/:slotId/status</span><span class="ep-auth ep-jwt">JWT ·
+                    CV-SVC</span><span class="ep-desc">Internal: CV service pushes slot state update</span></div>
+        </div>
+
+        <div class="section-divider"><span>Reservation Service · :3004</span></div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/reservations</span><span class="ep-auth ep-jwt">JWT</span><span
+                    class="ep-desc">Create reservation — locks slot, triggers payment</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-get">GET</span><span
+                    class="ep-path">/api/v1/reservations/my</span><span class="ep-auth ep-jwt">JWT</span><span
+                    class="ep-desc">Driver's reservation history + active booking</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-get">GET</span><span
+                    class="ep-path">/api/v1/reservations/:id</span><span class="ep-auth ep-jwt">JWT</span><span
+                    class="ep-desc">Single reservation detail + QR code URL</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-patch">PATCH</span><span
+                    class="ep-path">/api/v1/reservations/:id/extend</span><span class="ep-auth ep-jwt">JWT</span><span
+                    class="ep-desc">Extend active reservation duration</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-del">DELETE</span><span
+                    class="ep-path">/api/v1/reservations/:id</span><span class="ep-auth ep-jwt">JWT</span><span
+                    class="ep-desc">Cancel — refund if within grace period</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/reservations/:id/validate</span><span class="ep-auth ep-jwt">JWT ·
+                    OPERATOR</span><span class="ep-desc">Validate QR code on arrival</span></div>
+        </div>
+
+        <div class="section-divider"><span>Payment Service · :3005</span></div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/payments/initiate</span><span class="ep-auth ep-jwt">JWT</span><span
+                    class="ep-desc">Initiate STK push / payment request to mobile money</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/payments/webhook</span><span class="ep-auth ep-pub">HMAC-signed</span><span
+                    class="ep-desc">Selcom / AzamPay / Pesapal callback handler</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-get">GET</span><span
+                    class="ep-path">/api/v1/payments/:txId/status</span><span class="ep-auth ep-jwt">JWT</span><span
+                    class="ep-desc">Poll transaction status (fallback to webhook)</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/api/v1/payments/:txId/refund</span><span class="ep-auth ep-jwt">JWT ·
+                    ADMIN</span><span class="ep-desc">Issue full or partial refund</span></div>
+        </div>
+
+        <div class="section-divider"><span>CV Service · :8000 (internal)</span></div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/cv/streams/register</span><span class="ep-auth ep-jwt">INT</span><span
+                    class="ep-desc">Register RTSP stream + slot polygon config for a camera</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-get">GET</span><span
+                    class="ep-path">/cv/streams/:cameraId/status</span><span class="ep-auth ep-jwt">INT</span><span
+                    class="ep-desc">Camera health — connected, FPS, last frame timestamp</span></div>
+        </div>
+        <div class="ep-block">
+            <div class="ep-head"><span class="ep-method ep-post">POST</span><span
+                    class="ep-path">/cv/streams/:cameraId/snapshot</span><span class="ep-auth ep-jwt">INT</span><span
+                    class="ep-desc">Trigger manual snapshot with detection overlay</span></div>
+        </div>
+
+        <div class="section-divider"><span>WebSocket Gateway</span></div>
+        <pre><code><span class="cmt">// Connect: ws://api.paki.tz/ws?token=JWT</span>
+
+<span class="cmt">// Client → Server events</span>
+<span class="fn">socket</span><span class="punc">.</span><span class="fn">emit</span><span class="punc">(</span><span class="str">'subscribe:lot'</span><span class="punc">,</span> <span class="punc">{</span> <span class="key">lotId</span><span class="punc">:</span> <span class="str">'lot_abc123'</span> <span class="punc">});</span>
+<span class="fn">socket</span><span class="punc">.</span><span class="fn">emit</span><span class="punc">(</span><span class="str">'unsubscribe:lot'</span><span class="punc">,</span> <span class="punc">{</span> <span class="key">lotId</span><span class="punc">:</span> <span class="str">'lot_abc123'</span> <span class="punc">});</span>
+
+<span class="cmt">// Server → Client events</span>
+<span class="fn">socket</span><span class="punc">.</span><span class="fn">on</span><span class="punc">(</span><span class="str">'slot:update'</span><span class="punc">,</span> <span class="punc">(</span><span class="cls">data</span><span class="punc">) => {</span>
+  <span class="cmt">// { slotId, lotId, status: 'AVAILABLE' | 'OCCUPIED' | 'RESERVED',</span>
+  <span class="cmt">//   confidence: 0.94, timestamp: ISO8601 }</span>
+<span class="punc">});</span>
+
+<span class="fn">socket</span><span class="punc">.</span><span class="fn">on</span><span class="punc">(</span><span class="str">'lot:summary'</span><span class="punc">,</span> <span class="punc">(</span><span class="cls">data</span><span class="punc">) => {</span>
+  <span class="cmt">// { lotId, available: 12, occupied: 34, reserved: 4, total: 50 }</span>
+<span class="punc">});</span>
+
+<span class="fn">socket</span><span class="punc">.</span><span class="fn">on</span><span class="punc">(</span><span class="str">'reservation:expiring'</span><span class="punc">,</span> <span class="punc">(</span><span class="cls">data</span><span class="punc">) => {</span>
+  <span class="cmt">// { reservationId, slotId, minutesRemaining: 5 }</span>
+<span class="punc">});</span>
+  <div class="code-label">WEBSOCKET</div></code></pre>
+    </section>
+
+    <!-- DATABASE -->
+    <section id="database">
+        <div class="eyebrow">04 · Database Schema</div>
+        <h2 class="stitle">PostgreSQL <span>data model</span></h2>
+        <p class="slead">Normalized to 3NF. Each service owns its tables; cross-service references use IDs only (no
+            foreign key constraints across service boundaries). All timestamps in UTC.</p>
+
+        <div class="schema-table mb28">
+            <div class="schema-header"><span class="schema-name">users</span><span class="schema-desc">Driver and staff
+                    accounts</span></div>
+            <div class="schema-row"><span class="schema-col">id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">PK · DEFAULT gen_random_uuid()</span><span class="schema-note">Primary
+                    key</span></div>
+            <div class="schema-row"><span class="schema-col">tenant_id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">NOT NULL · FK → tenants</span><span class="schema-note">Owning tenant
+                    (NULL for public drivers)</span></div>
+            <div class="schema-row"><span class="schema-col">name</span><span
+                    class="schema-type">VARCHAR(120)</span><span class="schema-constraint">NOT NULL</span><span
+                    class="schema-note">Display name</span></div>
+            <div class="schema-row"><span class="schema-col">email</span><span
+                    class="schema-type">VARCHAR(200)</span><span class="schema-constraint">UNIQUE · NOT NULL</span><span
+                    class="schema-note">Login identifier</span></div>
+            <div class="schema-row"><span class="schema-col">phone</span><span
+                    class="schema-type">VARCHAR(20)</span><span class="schema-constraint">UNIQUE</span><span
+                    class="schema-note">Mobile number for M-Pesa</span></div>
+            <div class="schema-row"><span class="schema-col">password_hash</span><span
+                    class="schema-type">TEXT</span><span class="schema-constraint">NOT NULL</span><span
+                    class="schema-note">bcrypt hash, cost factor 12</span></div>
+            <div class="schema-row"><span class="schema-col">role</span><span class="schema-type">ENUM</span><span
+                    class="schema-constraint">NOT NULL · DEFAULT 'DRIVER'</span><span class="schema-note">DRIVER |
+                    OPERATOR | ADMIN | SUPER_ADMIN</span></div>
+            <div class="schema-row"><span class="schema-col">vehicle_plate</span><span
+                    class="schema-type">VARCHAR(20)</span><span class="schema-constraint">—</span><span
+                    class="schema-note">Optional for plate-match validation</span></div>
+            <div class="schema-row"><span class="schema-col">fcm_token</span><span class="schema-type">TEXT</span><span
+                    class="schema-constraint">—</span><span class="schema-note">Firebase push notification token</span>
+            </div>
+            <div class="schema-row"><span class="schema-col">created_at</span><span
+                    class="schema-type">TIMESTAMPTZ</span><span class="schema-constraint">NOT NULL · DEFAULT
+                    NOW()</span><span class="schema-note">—</span></div>
+        </div>
+
+        <div class="schema-table mb28">
+            <div class="schema-header"><span class="schema-name">parking_lots</span><span class="schema-desc">Physical
+                    parking properties per tenant</span></div>
+            <div class="schema-row"><span class="schema-col">id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">PK</span><span class="schema-note">—</span></div>
+            <div class="schema-row"><span class="schema-col">tenant_id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">NOT NULL · FK → tenants</span><span class="schema-note">Owning
+                    business</span></div>
+            <div class="schema-row"><span class="schema-col">name</span><span
+                    class="schema-type">VARCHAR(150)</span><span class="schema-constraint">NOT NULL</span><span
+                    class="schema-note">e.g. "Mlimani City Parking Level 1"</span></div>
+            <div class="schema-row"><span class="schema-col">address</span><span class="schema-type">TEXT</span><span
+                    class="schema-constraint">NOT NULL</span><span class="schema-note">Human-readable address</span>
+            </div>
+            <div class="schema-row"><span class="schema-col">lat / lng</span><span
+                    class="schema-type">DECIMAL(10,7)</span><span class="schema-constraint">NOT NULL</span><span
+                    class="schema-note">For driver map discovery</span></div>
+            <div class="schema-row"><span class="schema-col">total_spaces</span><span
+                    class="schema-type">INTEGER</span><span class="schema-constraint">NOT NULL</span><span
+                    class="schema-note">Total configured slots</span></div>
+            <div class="schema-row"><span class="schema-col">hourly_rate</span><span
+                    class="schema-type">DECIMAL(10,2)</span><span class="schema-constraint">NOT NULL</span><span
+                    class="schema-note">Base rate in TZS</span></div>
+            <div class="schema-row"><span class="schema-col">currency</span><span
+                    class="schema-type">VARCHAR(5)</span><span class="schema-constraint">NOT NULL · DEFAULT
+                    'TZS'</span><span class="schema-note">ISO 4217</span></div>
+            <div class="schema-row"><span class="schema-col">status</span><span class="schema-type">ENUM</span><span
+                    class="schema-constraint">DEFAULT 'ACTIVE'</span><span class="schema-note">ACTIVE | MAINTENANCE |
+                    CLOSED</span></div>
+        </div>
+
+        <div class="schema-table mb28">
+            <div class="schema-header"><span class="schema-name">parking_slots</span><span
+                    class="schema-desc">Individual spaces within a lot</span></div>
+            <div class="schema-row"><span class="schema-col">id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">PK</span><span class="schema-note">—</span></div>
+            <div class="schema-row"><span class="schema-col">lot_id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">NOT NULL · FK → parking_lots</span><span class="schema-note">Parent
+                    lot</span></div>
+            <div class="schema-row"><span class="schema-col">label</span><span
+                    class="schema-type">VARCHAR(20)</span><span class="schema-constraint">NOT NULL</span><span
+                    class="schema-note">e.g. "A12", "B-05"</span></div>
+            <div class="schema-row"><span class="schema-col">zone</span><span
+                    class="schema-type">VARCHAR(20)</span><span class="schema-constraint">—</span><span
+                    class="schema-note">Optional zone grouping</span></div>
+            <div class="schema-row"><span class="schema-col">type</span><span class="schema-type">ENUM</span><span
+                    class="schema-constraint">DEFAULT 'CAR'</span><span class="schema-note">CAR | BIKE | EV |
+                    DISABLED</span></div>
+            <div class="schema-row"><span class="schema-col">polygon_coords</span><span
+                    class="schema-type">JSONB</span><span class="schema-constraint">—</span><span
+                    class="schema-note">[{x,y},...] pixel coords on camera view</span></div>
+            <div class="schema-row"><span class="schema-col">camera_id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">FK → cameras</span><span class="schema-note">Which camera monitors this
+                    slot</span></div>
+            <div class="schema-row"><span class="schema-col">status</span><span class="schema-type">ENUM</span><span
+                    class="schema-constraint">DEFAULT 'AVAILABLE'</span><span class="schema-note">AVAILABLE | OCCUPIED |
+                    RESERVED | UNKNOWN</span></div>
+            <div class="schema-row"><span class="schema-col">last_status_at</span><span
+                    class="schema-type">TIMESTAMPTZ</span><span class="schema-constraint">—</span><span
+                    class="schema-note">Timestamp of last CV state change</span></div>
+            <div class="schema-row"><span class="schema-col">confidence</span><span
+                    class="schema-type">DECIMAL(4,3)</span><span class="schema-constraint">—</span><span
+                    class="schema-note">Last detection confidence score (0.000–1.000)</span></div>
+        </div>
+
+        <div class="schema-table mb28">
+            <div class="schema-header"><span class="schema-name">reservations</span><span class="schema-desc">Booking
+                    records — core transaction table</span></div>
+            <div class="schema-row"><span class="schema-col">id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">PK</span><span class="schema-note">—</span></div>
+            <div class="schema-row"><span class="schema-col">user_id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">NOT NULL · FK → users</span><span class="schema-note">Driver who
+                    booked</span></div>
+            <div class="schema-row"><span class="schema-col">slot_id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">NOT NULL · FK → parking_slots</span><span class="schema-note">Booked
+                    slot</span></div>
+            <div class="schema-row"><span class="schema-col">lot_id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">NOT NULL</span><span class="schema-note">Denormalized for query
+                    performance</span></div>
+            <div class="schema-row"><span class="schema-col">starts_at</span><span
+                    class="schema-type">TIMESTAMPTZ</span><span class="schema-constraint">NOT NULL</span><span
+                    class="schema-note">Reservation start time</span></div>
+            <div class="schema-row"><span class="schema-col">ends_at</span><span
+                    class="schema-type">TIMESTAMPTZ</span><span class="schema-constraint">NOT NULL</span><span
+                    class="schema-note">Expected end time</span></div>
+            <div class="schema-row"><span class="schema-col">actual_end_at</span><span
+                    class="schema-type">TIMESTAMPTZ</span><span class="schema-constraint">—</span><span
+                    class="schema-note">Actual checkout time (CV or manual)</span></div>
+            <div class="schema-row"><span class="schema-col">status</span><span class="schema-type">ENUM</span><span
+                    class="schema-constraint">NOT NULL</span><span class="schema-note">PENDING | CONFIRMED | ACTIVE |
+                    COMPLETED | CANCELLED | OVERSTAY</span></div>
+            <div class="schema-row"><span class="schema-col">total_amount</span><span
+                    class="schema-type">DECIMAL(12,2)</span><span class="schema-constraint">—</span><span
+                    class="schema-note">Final charged amount in TZS</span></div>
+            <div class="schema-row"><span class="schema-col">qr_token</span><span class="schema-type">TEXT</span><span
+                    class="schema-constraint">UNIQUE</span><span class="schema-note">QR validation token (hashed
+                    UUID)</span></div>
+            <div class="schema-row"><span class="schema-col">payment_id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">FK → payments</span><span class="schema-note">Linked payment
+                    transaction</span></div>
+        </div>
+
+        <div class="schema-table mb28">
+            <div class="schema-header"><span class="schema-name">payments</span><span class="schema-desc">Mobile money
+                    transaction records</span></div>
+            <div class="schema-row"><span class="schema-col">id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">PK</span><span class="schema-note">—</span></div>
+            <div class="schema-row"><span class="schema-col">reservation_id</span><span
+                    class="schema-type">UUID</span><span class="schema-constraint">FK → reservations</span><span
+                    class="schema-note">—</span></div>
+            <div class="schema-row"><span class="schema-col">user_id</span><span class="schema-type">UUID</span><span
+                    class="schema-constraint">NOT NULL</span><span class="schema-note">Payer</span></div>
+            <div class="schema-row"><span class="schema-col">amount</span><span
+                    class="schema-type">DECIMAL(12,2)</span><span class="schema-constraint">NOT NULL</span><span
+                    class="schema-note">In TZS</span></div>
+            <div class="schema-row"><span class="schema-col">provider</span><span class="schema-type">ENUM</span><span
+                    class="schema-constraint">NOT NULL</span><span class="schema-note">MPESA | AIRTEL | TIGO | HALO |
+                    MIXX</span></div>
+            <div class="schema-row"><span class="schema-col">aggregator</span><span class="schema-type">ENUM</span><span
+                    class="schema-constraint">NOT NULL</span><span class="schema-note">SELCOM | AZAMPAY | PESAPAL</span>
+            </div>
+            <div class="schema-row"><span class="schema-col">external_tx_id</span><span
+                    class="schema-type">VARCHAR(100)</span><span class="schema-constraint">UNIQUE</span><span
+                    class="schema-note">Aggregator transaction reference</span></div>
+            <div class="schema-row"><span class="schema-col">status</span><span class="schema-type">ENUM</span><span
+                    class="schema-constraint">DEFAULT 'PENDING'</span><span class="schema-note">PENDING | SUCCESS |
+                    FAILED | REFUNDED</span></div>
+            <div class="schema-row"><span class="schema-col">paid_at</span><span
+                    class="schema-type">TIMESTAMPTZ</span><span class="schema-constraint">—</span><span
+                    class="schema-note">Confirmed payment timestamp</span></div>
+        </div>
+    </section>
+
+    <!-- CV ENGINE -->
+    <section id="cv">
+        <div class="eyebrow">05 · Computer Vision Engine</div>
+        <h2 class="stitle">Edge AI <span>detection pipeline</span></h2>
+        <p class="slead">The CV service runs on-premises at each parking site. It consumes RTSP streams, runs YOLOv8
+            inference per frame, checks vehicle centroids against mapped slot polygons, and emits state updates to the
+            cloud.</p>
+
+        <div class="pipeline mb28">
+            <div class="pipe-step">
+                <div class="pipe-icon">📹</div>
+                <div class="pipe-label">RTSP INGEST</div>
+                <div class="pipe-sub">OpenCV VideoCapture</div>
+            </div>
+            <div class="pipe-step">
+                <div class="pipe-icon">🔆</div>
+                <div class="pipe-label">PRE-PROCESS</div>
+                <div class="pipe-sub">Resize · denoise · normalize</div>
+            </div>
+            <div class="pipe-step">
+                <div class="pipe-icon">🤖</div>
+                <div class="pipe-label">YOLO INFER</div>
+                <div class="pipe-sub">YOLOv8n — class: car,truck,bus</div>
+            </div>
+            <div class="pipe-step">
+                <div class="pipe-icon">📐</div>
+                <div class="pipe-label">POLYGON CHECK</div>
+                <div class="pipe-sub">Centroid ∈ slot polygon?</div>
+            </div>
+            <div class="pipe-step">
+                <div class="pipe-icon">🎚️</div>
+                <div class="pipe-label">SMOOTH</div>
+                <div class="pipe-sub">Temporal vote buffer (N=5)</div>
+            </div>
+            <div class="pipe-step">
+                <div class="pipe-icon">📡</div>
+                <div class="pipe-label">PUBLISH</div>
+                <div class="pipe-sub">POST to cloud API</div>
+            </div>
+        </div>
+
+        <pre><code><span class="cmt"># cv-service/core/detector.py</span>
+
+<span class="kw">from</span> <span class="cls">ultralytics</span> <span class="kw">import</span> <span class="cls">YOLO</span>
+<span class="kw">import</span> <span class="cls">cv2</span><span class="punc">,</span> <span class="cls">numpy</span> <span class="kw">as</span> <span class="cls">np</span>
+<span class="kw">from</span> <span class="cls">shapely.geometry</span> <span class="kw">import</span> <span class="cls">Point</span><span class="punc">,</span> <span class="cls">Polygon</span>
+
+<span class="cls">VEHICLE_CLASSES</span> <span class="op">=</span> <span class="punc">{</span><span class="num">2</span><span class="punc">:</span> <span class="str">'car'</span><span class="punc">,</span> <span class="num">5</span><span class="punc">:</span> <span class="str">'bus'</span><span class="punc">,</span> <span class="num">7</span><span class="punc">:</span> <span class="str">'truck'</span><span class="punc">}</span>
+<span class="cls">CONF_THRESHOLD</span> <span class="op">=</span> <span class="num">0.45</span>
+<span class="cls">SMOOTH_BUFFER</span>  <span class="op">=</span> <span class="num">5</span>   <span class="cmt"># frames before state flip</span>
+
+<span class="kw">class</span> <span class="cls">SlotDetector</span><span class="punc">:</span>
+    <span class="kw">def</span> <span class="fn">__init__</span><span class="punc">(</span><span class="key">self</span><span class="punc">,</span> <span class="key">model_path</span><span class="op">=</span><span class="str">'yolov8n.pt'</span><span class="punc">):</span>
+        <span class="key">self</span><span class="punc">.</span><span class="fn">model</span>   <span class="op">=</span> <span class="cls">YOLO</span><span class="punc">(</span><span class="key">model_path</span><span class="punc">)</span>
+        <span class="key">self</span><span class="punc">.</span><span class="fn">slots</span>   <span class="op">=</span> <span class="punc">{}</span>          <span class="cmt"># slot_id → Polygon</span>
+        <span class="key">self</span><span class="punc">.</span><span class="fn">buffers</span> <span class="op">=</span> <span class="punc">{}</span>          <span class="cmt"># slot_id → deque[bool]</span>
+
+    <span class="kw">def</span> <span class="fn">load_polygons</span><span class="punc">(</span><span class="key">self</span><span class="punc">,</span> <span class="key">slot_configs</span><span class="punc">: list):</span>
+        <span class="kw">for</span> <span class="key">s</span> <span class="kw">in</span> <span class="key">slot_configs</span><span class="punc">:</span>
+            <span class="key">self</span><span class="punc">.</span><span class="fn">slots</span><span class="punc">[</span><span class="key">s</span><span class="punc">[</span><span class="str">'id'</span><span class="punc">]]</span> <span class="op">=</span> <span class="cls">Polygon</span><span class="punc">([(</span><span class="key">p</span><span class="punc">[</span><span class="str">'x'</span><span class="punc">],</span><span class="key">p</span><span class="punc">[</span><span class="str">'y'</span><span class="punc">])</span> <span class="kw">for</span> <span class="key">p</span> <span class="kw">in</span> <span class="key">s</span><span class="punc">[</span><span class="str">'polygon_coords'</span><span class="punc">]])</span>
+            <span class="key">self</span><span class="punc">.</span><span class="fn">buffers</span><span class="punc">[</span><span class="key">s</span><span class="punc">[</span><span class="str">'id'</span><span class="punc">]]</span> <span class="op">=</span> <span class="punc">[]</span>
+
+    <span class="kw">def</span> <span class="fn">process_frame</span><span class="punc">(</span><span class="key">self</span><span class="punc">,</span> <span class="key">frame</span><span class="punc">: np.ndarray) -> dict:</span>
+        <span class="key">results</span> <span class="op">=</span> <span class="key">self</span><span class="punc">.</span><span class="fn">model</span><span class="punc">(</span><span class="key">frame</span><span class="punc">,</span> <span class="key">conf</span><span class="op">=</span><span class="cls">CONF_THRESHOLD</span><span class="punc">,</span> <span class="key">verbose</span><span class="op">=</span><span class="kw">False</span><span class="punc">)[</span><span class="num">0</span><span class="punc">]</span>
+        <span class="key">centroids</span> <span class="op">=</span> <span class="punc">[]</span>
+
+        <span class="kw">for</span> <span class="key">box</span> <span class="kw">in</span> <span class="key">results</span><span class="punc">.</span><span class="fn">boxes</span><span class="punc">:</span>
+            <span class="kw">if</span> <span class="fn">int</span><span class="punc">(</span><span class="key">box</span><span class="punc">.</span><span class="fn">cls</span><span class="punc">)</span> <span class="kw">not in</span> <span class="cls">VEHICLE_CLASSES</span><span class="punc">:</span> <span class="kw">continue</span>
+            <span class="key">x1</span><span class="punc">,</span><span class="key">y1</span><span class="punc">,</span><span class="key">x2</span><span class="punc">,</span><span class="key">y2</span> <span class="op">=</span> <span class="key">box</span><span class="punc">.</span><span class="fn">xyxy</span><span class="punc">[</span><span class="num">0</span><span class="punc">].</span><span class="fn">tolist</span><span class="punc">()</span>
+            <span class="key">centroids</span><span class="punc">.</span><span class="fn">append</span><span class="punc">(</span><span class="cls">Point</span><span class="punc">((</span><span class="key">x1</span><span class="op">+</span><span class="key">x2</span><span class="punc">)</span><span class="op">/</span><span class="num">2</span><span class="punc">,</span> <span class="punc">(</span><span class="key">y1</span><span class="op">+</span><span class="key">y2</span><span class="punc">)</span><span class="op">/</span><span class="num">2</span><span class="punc">))</span>
+
+        <span class="key">updates</span> <span class="op">=</span> <span class="punc">{}</span>
+        <span class="kw">for</span> <span class="key">slot_id</span><span class="punc">,</span> <span class="key">polygon</span> <span class="kw">in</span> <span class="key">self</span><span class="punc">.</span><span class="fn">slots</span><span class="punc">.</span><span class="fn">items</span><span class="punc">():</span>
+            <span class="key">occupied</span> <span class="op">=</span> <span class="fn">any</span><span class="punc">(</span><span class="key">polygon</span><span class="punc">.</span><span class="fn">contains</span><span class="punc">(</span><span class="key">c</span><span class="punc">)</span> <span class="kw">for</span> <span class="key">c</span> <span class="kw">in</span> <span class="key">centroids</span><span class="punc">)</span>
+            <span class="key">buf</span> <span class="op">=</span> <span class="key">self</span><span class="punc">.</span><span class="fn">buffers</span><span class="punc">[</span><span class="key">slot_id</span><span class="punc">]</span>
+            <span class="key">buf</span><span class="punc">.</span><span class="fn">append</span><span class="punc">(</span><span class="key">occupied</span><span class="punc">)</span>
+            <span class="kw">if</span> <span class="fn">len</span><span class="punc">(</span><span class="key">buf</span><span class="punc">) ></span> <span class="cls">SMOOTH_BUFFER</span><span class="punc">:</span> <span class="key">buf</span><span class="punc">.</span><span class="fn">pop</span><span class="punc">(</span><span class="num">0</span><span class="punc">)</span>
+            <span class="cmt"># Majority vote prevents single-frame flicker</span>
+            <span class="key">updates</span><span class="punc">[</span><span class="key">slot_id</span><span class="punc">]</span> <span class="op">=</span> <span class="str">'OCCUPIED'</span> <span class="kw">if</span> <span class="fn">sum</span><span class="punc">(</span><span class="key">buf</span><span class="punc">) ></span> <span class="fn">len</span><span class="punc">(</span><span class="key">buf</span><span class="punc">)</span><span class="op">/</span><span class="num">2</span> <span class="kw">else</span> <span class="str">'AVAILABLE'</span>
+
+        <span class="kw">return</span> <span class="key">updates</span>
+  <div class="code-label">PYTHON</div></code></pre>
+
+        <div class="section-divider"><span>Stream Manager</span></div>
+        <pre><code><span class="cmt"># cv-service/core/stream_manager.py — simplified</span>
+
+<span class="kw">async def</span> <span class="fn">run_camera_loop</span><span class="punc">(</span><span class="key">camera_config</span><span class="punc">: CameraConfig):</span>
+    <span class="key">cap</span> <span class="op">=</span> <span class="cls">cv2</span><span class="punc">.</span><span class="fn">VideoCapture</span><span class="punc">(</span><span class="key">camera_config</span><span class="punc">.</span><span class="fn">rtsp_url</span><span class="punc">)</span>
+    <span class="key">detector</span> <span class="op">=</span> <span class="cls">SlotDetector</span><span class="punc">()</span>
+    <span class="key">detector</span><span class="punc">.</span><span class="fn">load_polygons</span><span class="punc">(</span><span class="key">camera_config</span><span class="punc">.</span><span class="fn">slots</span><span class="punc">)</span>
+    <span class="key">last_states</span> <span class="op">=</span> <span class="punc">{}</span>
+
+    <span class="kw">while True</span><span class="punc">:</span>
+        <span class="key">ret</span><span class="punc">,</span> <span class="key">frame</span> <span class="op">=</span> <span class="key">cap</span><span class="punc">.</span><span class="fn">read</span><span class="punc">()</span>
+        <span class="kw">if not</span> <span class="key">ret</span><span class="punc">:</span>
+            <span class="kw">await</span> <span class="fn">reconnect</span><span class="punc">(</span><span class="key">cap</span><span class="punc">,</span> <span class="key">camera_config</span><span class="punc">.</span><span class="fn">rtsp_url</span><span class="punc">);</span> <span class="kw">continue</span>
+
+        <span class="key">updates</span> <span class="op">=</span> <span class="key">detector</span><span class="punc">.</span><span class="fn">process_frame</span><span class="punc">(</span><span class="key">frame</span><span class="punc">)</span>
+
+        <span class="cmt"># Only publish changed slots — saves bandwidth</span>
+        <span class="key">changed</span> <span class="op">=</span> <span class="punc">{</span><span class="key">k</span><span class="punc">:</span><span class="key">v</span> <span class="kw">for</span> <span class="key">k</span><span class="punc">,</span><span class="key">v</span> <span class="kw">in</span> <span class="key">updates</span><span class="punc">.</span><span class="fn">items</span><span class="punc">()</span> <span class="kw">if</span> <span class="key">last_states</span><span class="punc">.</span><span class="fn">get</span><span class="punc">(</span><span class="key">k</span><span class="punc">) !=</span> <span class="key">v</span><span class="punc">}</span>
+        <span class="kw">if</span> <span class="key">changed</span><span class="punc">:</span>
+            <span class="kw">await</span> <span class="fn">publish_to_cloud</span><span class="punc">(</span><span class="key">camera_config</span><span class="punc">.</span><span class="fn">lot_id</span><span class="punc">,</span> <span class="key">changed</span><span class="punc">)</span>
+            <span class="key">last_states</span><span class="punc">.</span><span class="fn">update</span><span class="punc">(</span><span class="key">changed</span><span class="punc">)</span>
+
+        <span class="kw">await</span> <span class="fn">asyncio.sleep</span><span class="punc">(</span><span class="num">0.5</span><span class="punc">)</span>  <span class="cmt"># ~2 FPS inference — sufficient for parking</span>
+  <div class="code-label">PYTHON</div></code></pre>
+    </section>
+
+    <!-- REALTIME ENGINE -->
+    <section id="realtime">
+        <div class="eyebrow">06 · Realtime Engine</div>
+        <h2 class="stitle">Redis + <span class="b">WebSocket</span> slot sync</h2>
+        <p class="slead">Slot state lives in Redis. The parking service broadcasts changes over WebSocket channels.
+            Target latency from camera detection to driver app update: <code>1–3 seconds</code>.</p>
+
+        <pre><code><span class="cmt">// parking-service/realtime/slot.gateway.ts</span>
+
+<span class="key">@WebSocketGateway</span><span class="punc">({</span> <span class="key">namespace</span><span class="punc">:</span> <span class="str">'/parking'</span><span class="punc">,</span> <span class="key">cors</span><span class="punc">:</span> <span class="kw">true</span> <span class="punc">})</span>
+<span class="kw">export class</span> <span class="cls">SlotGateway</span> <span class="kw">implements</span> <span class="cls">OnGatewayConnection</span> <span class="punc">{</span>
+  <span class="key">@WebSocketServer</span><span class="punc">()</span> <span class="key">server</span><span class="punc">:</span> <span class="cls">Server</span><span class="punc">;</span>
+
+  <span class="cmt">// CV service calls this via internal REST</span>
+  <span class="kw">async</span> <span class="fn">handleSlotUpdate</span><span class="punc">(</span><span class="key">lotId</span><span class="punc">:</span> <span class="typ">string</span><span class="punc">,</span> <span class="key">changes</span><span class="punc">:</span> <span class="cls">SlotChange</span><span class="punc">[]) {</span>
+    <span class="kw">for</span> <span class="punc">(</span><span class="kw">const</span> <span class="key">change</span> <span class="kw">of</span> <span class="key">changes</span><span class="punc">) {</span>
+      <span class="cmt">// 1. Persist to Redis with 30s TTL (slot cache)</span>
+      <span class="kw">await</span> <span class="key">this</span><span class="punc">.</span><span class="fn">redis</span><span class="punc">.</span><span class="fn">setex</span><span class="punc">(</span>
+        <span class="str">`slot:</span><span class="punc">${</span><span class="key">change</span><span class="punc">.</span><span class="fn">slotId</span><span class="punc">}</span><span class="str">`</span><span class="punc">,</span>
+        <span class="num">30</span><span class="punc">,</span>
+        <span class="cls">JSON</span><span class="punc">.</span><span class="fn">stringify</span><span class="punc">(</span><span class="key">change</span><span class="punc">)</span>
+      <span class="punc">);</span>
+
+      <span class="cmt">// 2. Broadcast to all subscribers of this lot</span>
+      <span class="key">this</span><span class="punc">.</span><span class="fn">server</span>
+        <span class="punc">.</span><span class="fn">to</span><span class="punc">(</span><span class="str">`lot:</span><span class="punc">${</span><span class="key">lotId</span><span class="punc">}</span><span class="str">`</span><span class="punc">)</span>
+        <span class="punc">.</span><span class="fn">emit</span><span class="punc">(</span><span class="str">'slot:update'</span><span class="punc">,</span> <span class="key">change</span><span class="punc">);</span>
+    <span class="punc">}</span>
+
+    <span class="cmt">// 3. Recalculate and broadcast lot summary</span>
+    <span class="kw">const</span> <span class="key">summary</span> <span class="op">=</span> <span class="kw">await</span> <span class="key">this</span><span class="punc">.</span><span class="fn">computeLotSummary</span><span class="punc">(</span><span class="key">lotId</span><span class="punc">);</span>
+    <span class="key">this</span><span class="punc">.</span><span class="fn">server</span><span class="punc">.</span><span class="fn">to</span><span class="punc">(</span><span class="str">`lot:</span><span class="punc">${</span><span class="key">lotId</span><span class="punc">}</span><span class="str">`</span><span class="punc">).</span><span class="fn">emit</span><span class="punc">(</span><span class="str">'lot:summary'</span><span class="punc">,</span> <span class="key">summary</span><span class="punc">);</span>
+  <span class="punc">}</span>
+
+  <span class="key">@SubscribeMessage</span><span class="punc">(</span><span class="str">'subscribe:lot'</span><span class="punc">)</span>
+  <span class="fn">handleSubscribe</span><span class="punc">(</span><span class="key">client</span><span class="punc">:</span> <span class="cls">Socket</span><span class="punc">,</span> <span class="punc">{</span> <span class="key">lotId</span> <span class="punc">}:</span> <span class="punc">{</span> <span class="key">lotId</span><span class="punc">:</span> <span class="typ">string</span> <span class="punc">}) {</span>
+    <span class="key">client</span><span class="punc">.</span><span class="fn">join</span><span class="punc">(</span><span class="str">`lot:</span><span class="punc">${</span><span class="key">lotId</span><span class="punc">}</span><span class="str">`</span><span class="punc">);</span>
+  <span class="punc">}</span>
+<span class="punc">}</span>
+  <div class="code-label">TYPESCRIPT</div></code></pre>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section id="payments">
+        <div class="eyebrow">07 · Payment Integration</div>
+        <h2 class="stitle">Mobile money <span class="g">payment flow</span></h2>
+        <p class="slead">All payments use mobile money aggregators (Selcom, AzamPay, Pesapal) to support M-Pesa, Airtel,
+            Tigo, HaloPesa, and Mixx with a single integration layer.</p>
+
+        <pre><code><span class="cmt">// payment-service/providers/selcom.provider.ts</span>
+
+<span class="kw">export class</span> <span class="cls">SelcomProvider</span> <span class="punc">{</span>
+  <span class="kw">private readonly</span> <span class="key">baseUrl</span> <span class="op">=</span> <span class="str">'https://apigw.selcommobile.com/v1'</span><span class="punc">;</span>
+
+  <span class="kw">async</span> <span class="fn">initiateSTKPush</span><span class="punc">(</span><span class="key">dto</span><span class="punc">:</span> <span class="cls">InitiatePaymentDto</span><span class="punc">):</span> <span class="cls">Promise</span><span class="punc">&lt;</span><span class="cls">PaymentResponse</span><span class="punc">&gt; {</span>
+    <span class="kw">const</span> <span class="key">payload</span> <span class="op">=</span> <span class="punc">{</span>
+      <span class="key">transid</span><span class="punc">:</span>        <span class="key">dto</span><span class="punc">.</span><span class="fn">transactionId</span><span class="punc">,</span>
+      <span class="key">msisdn</span><span class="punc">:</span>         <span class="key">dto</span><span class="punc">.</span><span class="fn">phone</span><span class="punc">,</span>           <span class="cmt">// e.g. 255712345678</span>
+      <span class="key">amount</span><span class="punc">:</span>         <span class="key">dto</span><span class="punc">.</span><span class="fn">amount</span><span class="punc">,</span>
+      <span class="key">vendor</span><span class="punc">:</span>         <span class="key">this</span><span class="punc">.</span><span class="fn">config</span><span class="punc">.</span><span class="fn">vendorId</span><span class="punc">,</span>
+      <span class="key">pin</span><span class="punc">:</span>            <span class="key">this</span><span class="punc">.</span><span class="fn">config</span><span class="punc">.</span><span class="fn">pin</span><span class="punc">,</span>
+      <span class="key">callback_url</span><span class="punc">:</span>   <span class="str">`</span><span class="punc">${</span><span class="cls">process</span><span class="punc">.</span><span class="fn">env</span><span class="punc">.</span><span class="fn">API_BASE_URL</span><span class="punc">}</span><span class="str">/api/v1/payments/webhook`</span><span class="punc">,</span>
+      <span class="key">no_of_items</span><span class="punc">:</span>    <span class="num">1</span><span class="punc">,</span>
+      <span class="key">buyer_name</span><span class="punc">:</span>     <span class="key">dto</span><span class="punc">.</span><span class="fn">driverName</span><span class="punc">,</span>
+      <span class="key">channel</span><span class="punc">:</span>        <span class="key">dto</span><span class="punc">.</span><span class="fn">provider</span><span class="punc">,</span>          <span class="cmt">// MPESA | AIRTEL | TIGO | HALO</span>
+      <span class="key">currency</span><span class="punc">:</span>       <span class="str">'TZS'</span><span class="punc">,</span>
+      <span class="key">item_1_name</span><span class="punc">:</span>    <span class="str">'Parking Reservation'</span><span class="punc">,</span>
+      <span class="key">item_1_amount</span><span class="punc">:</span>  <span class="key">dto</span><span class="punc">.</span><span class="fn">amount</span><span class="punc">,</span>
+    <span class="punc">};</span>
+
+    <span class="kw">const</span> <span class="key">hash</span> <span class="op">=</span> <span class="key">this</span><span class="punc">.</span><span class="fn">generateHmac</span><span class="punc">(</span><span class="key">payload</span><span class="punc">);</span>
+    <span class="kw">const</span> <span class="key">res</span>  <span class="op">=</span> <span class="kw">await</span> <span class="fn">fetch</span><span class="punc">(</span><span class="str">`</span><span class="punc">${</span><span class="key">this</span><span class="punc">.</span><span class="fn">baseUrl</span><span class="punc">}</span><span class="str">/checkout/create-order`</span><span class="punc">,</span> <span class="punc">{</span>
+      <span class="key">method</span><span class="punc">:</span>  <span class="str">'POST'</span><span class="punc">,</span>
+      <span class="key">headers</span><span class="punc">: {</span> <span class="str">'Content-MD5'</span><span class="punc">:</span> <span class="key">hash</span><span class="punc">,</span> <span class="str">'Content-Type'</span><span class="punc">:</span> <span class="str">'application/json'</span> <span class="punc">},</span>
+      <span class="key">body</span><span class="punc">:</span>    <span class="cls">JSON</span><span class="punc">.</span><span class="fn">stringify</span><span class="punc">(</span><span class="key">payload</span><span class="punc">),</span>
+    <span class="punc">});</span>
+    <span class="kw">return</span> <span class="key">res</span><span class="punc">.</span><span class="fn">json</span><span class="punc">();</span>
+  <span class="punc">}</span>
+
+  <span class="cmt">// Webhook handler — verify HMAC signature before processing</span>
+  <span class="fn">verifyWebhook</span><span class="punc">(</span><span class="key">payload</span><span class="punc">:</span> <span class="typ">string</span><span class="punc">,</span> <span class="key">signature</span><span class="punc">:</span> <span class="typ">string</span><span class="punc">):</span> <span class="typ">boolean</span> <span class="punc">{</span>
+    <span class="kw">const</span> <span class="key">expected</span> <span class="op">=</span> <span class="fn">createHmac</span><span class="punc">(</span><span class="str">'sha256'</span><span class="punc">,</span> <span class="key">this</span><span class="punc">.</span><span class="fn">config</span><span class="punc">.</span><span class="fn">secret</span><span class="punc">)</span>
+      <span class="punc">.</span><span class="fn">update</span><span class="punc">(</span><span class="key">payload</span><span class="punc">).</span><span class="fn">digest</span><span class="punc">(</span><span class="str">'hex'</span><span class="punc">);</span>
+    <span class="kw">return</span> <span class="fn">timingSafeEqual</span><span class="punc">(</span><span class="cls">Buffer</span><span class="punc">.</span><span class="fn">from</span><span class="punc">(</span><span class="key">expected</span><span class="punc">),</span> <span class="cls">Buffer</span><span class="punc">.</span><span class="fn">from</span><span class="punc">(</span><span class="key">signature</span><span class="punc">));</span>
+  <span class="punc">}</span>
+<span class="punc">}</span>
+  <div class="code-label">TYPESCRIPT</div></code></pre>
+    </section>
+
+    <!-- MOBILE -->
+    <section id="mobile">
+        <div class="eyebrow">08 · Flutter Mobile App</div>
+        <h2 class="stitle">Driver app <span class="g">structure</span></h2>
+        <p class="slead">Flutter with Riverpod for state management. Feature-first folder structure. Dio for HTTP with
+            auth interceptors. WebSocket connection for live slot updates.</p>
+
+        <pre><code><span class="cmt"># mobile/lib/ — feature-first architecture</span>
+<span class="cls">lib/</span>
+<span class="op">├──</span> <span class="cls">core/</span>
+<span class="op">│   ├──</span> <span class="fn">api/</span>                   <span class="cmt"># Dio client, interceptors, base URLs</span>
+<span class="op">│   ├──</span> <span class="fn">socket/</span>                <span class="cmt"># WebSocket manager, reconnect logic</span>
+<span class="op">│   ├──</span> <span class="fn">router/</span>                <span class="cmt"># go_router routes</span>
+<span class="op">│   ├──</span> <span class="fn">theme/</span>                 <span class="cmt"># colors, typography, spacing</span>
+<span class="op">│   └──</span> <span class="fn">utils/</span>                 <span class="cmt"># formatters, validators, extensions</span>
+<span class="op">├──</span> <span class="cls">features/</span>
+<span class="op">│   ├──</span> <span class="fn">auth/</span>
+<span class="op">│   │   ├──</span> <span class="fn">data/</span>              <span class="cmt"># AuthRepository → API</span>
+<span class="op">│   │   ├──</span> <span class="fn">providers/</span>         <span class="cmt"># authProvider, userProvider (Riverpod)</span>
+<span class="op">│   │   └──</span> <span class="fn">screens/</span>           <span class="cmt"># LoginScreen, RegisterScreen</span>
+<span class="op">│   ├──</span> <span class="fn">discovery/</span>
+<span class="op">│   │   ├──</span> <span class="fn">data/</span>              <span class="cmt"># ParkingRepository</span>
+<span class="op">│   │   ├──</span> <span class="fn">providers/</span>         <span class="cmt"># nearbyLotsProvider, slotStateProvider</span>
+<span class="op">│   │   └──</span> <span class="fn">screens/</span>           <span class="cmt"># MapScreen, LotDetailScreen</span>
+<span class="op">│   ├──</span> <span class="fn">reservation/</span>
+<span class="op">│   │   ├──</span> <span class="fn">data/</span>              <span class="cmt"># ReservationRepository</span>
+<span class="op">│   │   ├──</span> <span class="fn">providers/</span>         <span class="cmt"># activeReservationProvider</span>
+<span class="op">│   │   └──</span> <span class="fn">screens/</span>           <span class="cmt"># BookingScreen, ConfirmationScreen, QRScreen</span>
+<span class="op">│   ├──</span> <span class="fn">payment/</span>
+<span class="op">│   │   ├──</span> <span class="fn">data/</span>              <span class="cmt"># PaymentRepository</span>
+<span class="op">│   │   ├──</span> <span class="fn">providers/</span>         <span class="cmt"># paymentStatusProvider</span>
+<span class="op">│   │   └──</span> <span class="fn">screens/</span>           <span class="cmt"># PaymentScreen, ReceiptScreen</span>
+<span class="op">│   └──</span> <span class="fn">history/</span>
+<span class="op">│       └──</span> <span class="fn">screens/</span>           <span class="cmt"># ParkingHistoryScreen</span>
+<span class="op">└──</span> <span class="fn">main.dart</span>                  <span class="cmt"># ProviderScope, MaterialApp.router</span>
+  <div class="code-label">FLUTTER</div></code></pre>
+
+        <pre><code><span class="cmt">// Live slot state via WebSocket — Riverpod StreamProvider</span>
+<span class="kw">final</span> <span class="key">slotStateProvider</span> <span class="op">=</span> <span class="cls">StreamProvider</span><span class="punc">.</span><span class="fn">family</span><span class="punc">&lt;</span><span class="cls">SlotUpdate</span><span class="punc">,</span> <span class="cls">String</span><span class="punc">&gt;((</span><span class="key">ref</span><span class="punc">,</span> <span class="key">lotId</span><span class="punc">) {</span>
+  <span class="kw">final</span> <span class="key">socket</span> <span class="op">=</span> <span class="key">ref</span><span class="punc">.</span><span class="fn">watch</span><span class="punc">(</span><span class="key">socketProvider</span><span class="punc">);</span>
+
+  <span class="key">socket</span><span class="punc">.</span><span class="fn">emit</span><span class="punc">(</span><span class="str">'subscribe:lot'</span><span class="punc">, {</span><span class="str">'lotId'</span><span class="punc">:</span> <span class="key">lotId</span><span class="punc">});</span>
+
+  <span class="key">ref</span><span class="punc">.</span><span class="fn">onDispose</span><span class="punc">(() =></span>
+    <span class="key">socket</span><span class="punc">.</span><span class="fn">emit</span><span class="punc">(</span><span class="str">'unsubscribe:lot'</span><span class="punc">, {</span><span class="str">'lotId'</span><span class="punc">:</span> <span class="key">lotId</span><span class="punc">}));</span>
+
+  <span class="kw">return</span> <span class="key">socket</span>
+    <span class="punc">.</span><span class="fn">on</span><span class="punc">(</span><span class="str">'slot:update'</span><span class="punc">)</span>
+    <span class="punc">.</span><span class="fn">map</span><span class="punc">((</span><span class="key">data</span><span class="punc">) =></span> <span class="cls">SlotUpdate</span><span class="punc">.</span><span class="fn">fromJson</span><span class="punc">(</span><span class="key">data</span><span class="punc">));</span>
+<span class="punc">});</span>
+  <div class="code-label">DART</div></code></pre>
+    </section>
+
+    <!-- INFRA -->
+    <section id="infra">
+        <div class="eyebrow">09 · Infrastructure & Environment</div>
+        <h2 class="stitle">Docker Compose <span class="b">local dev</span></h2>
+        <p class="slead">One command spins up the full stack locally. Production uses the same images via GitHub Actions
+            → registry → Hetzner VPS (MVP) or Kubernetes (scale).</p>
+
+        <div class="section-divider"><span>Environment Variables</span></div>
+        <div class="env-block mb28">
+            <div class="env-row"><span class="env-key">DATABASE_URL</span><span
+                    class="env-val">postgresql://paki:secret@db:5432/paki_db</span><span class="env-note">per
+                    service</span></div>
+            <div class="env-row"><span class="env-key">REDIS_URL</span><span
+                    class="env-val">redis://redis:6379</span><span class="env-note">shared</span></div>
+            <div class="env-row"><span class="env-key">RABBITMQ_URL</span><span
+                    class="env-val">amqp://paki:secret@rabbitmq:5672</span><span class="env-note">shared</span></div>
+            <div class="env-row"><span class="env-key">JWT_SECRET</span><span
+                    class="env-val">change-me-in-production-32chars+</span><span class="env-note">auth-service</span>
+            </div>
+            <div class="env-row"><span class="env-key">JWT_EXPIRES_IN</span><span class="env-val">15m</span><span
+                    class="env-note">access token TTL</span></div>
+            <div class="env-row"><span class="env-key">REFRESH_EXPIRES_IN</span><span class="env-val">30d</span><span
+                    class="env-note">refresh token TTL</span></div>
+            <div class="env-row"><span class="env-key">SELCOM_VENDOR_ID</span><span
+                    class="env-val">your-selcom-vendor-id</span><span class="env-note">payment-service</span></div>
+            <div class="env-row"><span class="env-key">SELCOM_API_KEY</span><span
+                    class="env-val">your-selcom-api-key</span><span class="env-note">payment-service</span></div>
+            <div class="env-row"><span class="env-key">SELCOM_API_SECRET</span><span
+                    class="env-val">your-selcom-secret</span><span class="env-note">payment-service</span></div>
+            <div class="env-row"><span class="env-key">AZAMPAY_APP_NAME</span><span
+                    class="env-val">paki-platform</span><span class="env-note">payment-service</span></div>
+            <div class="env-row"><span class="env-key">AZAMPAY_CLIENT_ID</span><span
+                    class="env-val">your-azampay-client-id</span><span class="env-note">payment-service</span></div>
+            <div class="env-row"><span class="env-key">FCM_SERVER_KEY</span><span
+                    class="env-val">your-firebase-server-key</span><span class="env-note">notification-service</span>
+            </div>
+            <div class="env-row"><span class="env-key">AT_API_KEY</span><span
+                    class="env-val">your-africas-talking-key</span><span class="env-note">SMS —
+                    notification-service</span></div>
+            <div class="env-row"><span class="env-key">S3_ENDPOINT</span><span
+                    class="env-val">http://minio:9000</span><span class="env-note">file storage</span></div>
+            <div class="env-row"><span class="env-key">YOLO_MODEL_PATH</span><span
+                    class="env-val">/models/yolov8n.pt</span><span class="env-note">cv-service</span></div>
+            <div class="env-row"><span class="env-key">CLOUD_API_URL</span><span
+                    class="env-val">https://api.paki.tz</span><span class="env-note">cv-service → cloud</span></div>
+            <div class="env-row"><span class="env-key">CV_API_KEY</span><span
+                    class="env-val">internal-service-key-cv</span><span class="env-note">internal auth</span></div>
+        </div>
+
+        <div class="section-divider"><span>Quick Start</span></div>
+        <pre><code><span class="cmt"># Clone and boot full local stack</span>
+<span class="grn">git</span> clone https://github.com/paki-tz/paki.git
+<span class="grn">cd</span> paki
+<span class="grn">cp</span> .env.example .env          <span class="cmt"># fill in required secrets</span>
+<span class="grn">docker compose</span> up -d          <span class="cmt"># postgres, redis, rabbitmq, minio, all services</span>
+
+<span class="cmt"># Run migrations on first boot</span>
+<span class="grn">docker compose exec</span> parking-service npm run migration:run
+<span class="grn">docker compose exec</span> auth-service npm run migration:run
+
+<span class="cmt"># Seed development data</span>
+<span class="grn">docker compose exec</span> tenant-service npm run seed:dev
+
+<span class="cmt"># API Docs (per service)</span>
+<span class="bl">http://localhost:3000/api/docs</span>   <span class="cmt"># gateway</span>
+<span class="bl">http://localhost:3003/api/docs</span>   <span class="cmt"># parking-service</span>
+<span class="bl">http://localhost:8000/docs</span>       <span class="cmt"># cv-service (FastAPI)</span>
+
+<span class="cmt"># Run all tests</span>
+<span class="grn">npx turbo</span> test
+
+<span class="cmt"># Build all services</span>
+<span class="grn">npx turbo</span> build
+  <div class="code-label">BASH</div></code></pre>
+
+        <div class="section-divider"><span>Hosting Tiers</span></div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Stage</th>
+                    <th>Provider</th>
+                    <th>Spec</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>MVP (1–5 sites)</td>
+                    <td>Hetzner CX42</td>
+                    <td>8 vCPU · 16GB RAM · 160GB NVMe</td>
+                    <td>~€20/mo. All services on one VPS, Docker Compose</td>
+                </tr>
+                <tr>
+                    <td>Growth (5–30 sites)</td>
+                    <td>Hetzner CCX33 + Managed PG</td>
+                    <td>8 dedicated vCPU · 32GB</td>
+                    <td>Separate DB node, Redis Cloud, Nginx load balancer</td>
+                </tr>
+                <tr>
+                    <td>Scale (30+ sites)</td>
+                    <td>AWS Cape Town (af-south-1)</td>
+                    <td>EKS · RDS Aurora · ElastiCache</td>
+                    <td>Kubernetes, horizontal pod autoscaling, multi-AZ</td>
+                </tr>
+                <tr>
+                    <td>Edge Agent</td>
+                    <td>On-premises (client PC)</td>
+                    <td>Any Linux x86_64 · 8GB RAM min</td>
+                    <td>Docker, no inbound ports — outbound HTTPS only</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SECURITY -->
+    <section id="security">
+        <div class="eyebrow">10 · Security Architecture</div>
+        <h2 class="stitle">Security <span>requirements</span> &amp; patterns</h2>
+        <p class="slead">Security is not optional in a payment-handling, multi-tenant platform. These are hard
+            requirements, not nice-to-haves.</p>
+
+        <div class="g2 mb28">
+            <div>
+                <div class="eyebrow" style="margin-bottom:12px;">Authentication & Authorization</div>
+                <div class="feat-list">
+                    <div class="feat-row"><span class="feat-name">Short-lived JWT access tokens (15 min)</span><span
+                            class="feat-tag" style="background:var(--pk);color:var(--paki);">MUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Rotating refresh tokens stored httpOnly
+                            cookie</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">MUST</span></div>
+                    <div class="feat-row"><span class="feat-name">RBAC: DRIVER · OPERATOR · ADMIN ·
+                            SUPER_ADMIN</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">MUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Tenant isolation — all queries scoped by
+                            tenant_id</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">MUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Service-to-service auth via internal API
+                            keys</span><span class="feat-tag" style="background:var(--sd);color:var(--sky);">IMPL</span>
+                    </div>
+                    <div class="feat-row"><span class="feat-name">bcrypt cost factor ≥ 12 for passwords</span><span
+                            class="feat-tag" style="background:var(--pk);color:var(--paki);">MUST</span></div>
+                </div>
+            </div>
+            <div>
+                <div class="eyebrow" style="margin-bottom:12px;">API & Data Security</div>
+                <div class="feat-list">
+                    <div class="feat-row"><span class="feat-name">HTTPS/TLS 1.3 everywhere — no HTTP</span><span
+                            class="feat-tag" style="background:var(--pk);color:var(--paki);">MUST</span></div>
+                    <div class="feat-row"><span class="feat-name">HMAC signature verification on payment
+                            webhooks</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">MUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Rate limiting per IP + per user on all
+                            endpoints</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">MUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Input validation on all DTOs
+                            (class-validator)</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">MUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Parameterized queries — no raw SQL
+                            interpolation</span><span class="feat-tag"
+                            style="background:var(--pk);color:var(--paki);">MUST</span></div>
+                    <div class="feat-row"><span class="feat-name">Audit log for admin actions (who changed
+                            what)</span><span class="feat-tag"
+                            style="background:var(--sd);color:var(--sky);">IMPL</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout" style="background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.2);">
+            <div class="callout-title" style="color:var(--red);">⚠ PCI / Payment Data Rules</div>
+            <div class="callout-body">Paki NEVER stores raw mobile money PINs, card numbers, or full payment
+                credentials. Only external transaction IDs from the aggregator are persisted. All payment processing
+                happens at the aggregator layer. Webhook payload logs must be scrubbed of sensitive fields before
+                writing to application logs.</div>
+        </div>
+    </section>
+
+    <!-- LOCAL SETUP -->
+    <section id="setup">
+        <div class="eyebrow">11 · Developer Onboarding</div>
+        <h2 class="stitle">Get <span>running in 10 minutes</span></h2>
+        <p class="slead">Prerequisites: Docker Desktop ≥ 4.x, Node.js ≥ 20.x, Python 3.11, Flutter SDK ≥ 3.19. No manual
+            database setup required.</p>
+
+        <pre><code><span class="cmt">## 1. System Prerequisites</span>
+<span class="grn">node</span> --version     <span class="cmt"># must be >= 20.x (use nvm)</span>
+<span class="grn">python3</span> --version  <span class="cmt"># must be 3.11.x</span>
+<span class="grn">flutter</span> --version  <span class="cmt"># must be >= 3.19</span>
+<span class="grn">docker</span> --version   <span class="cmt"># must be >= 25.x</span>
+
+<span class="cmt">## 2. Install Node deps (Turborepo handles all workspaces)</span>
+<span class="grn">npm install</span>
+
+<span class="cmt">## 3. Install Python deps for cv-service</span>
+<span class="grn">cd</span> apps/cv-service
+<span class="grn">pip install</span> -r requirements.txt
+<span class="grn">cd</span> ../..
+
+<span class="cmt">## 4. Download YOLOv8 model (first time only)</span>
+<span class="grn">python3</span> -c <span class="str">"from ultralytics import YOLO; YOLO('yolov8n.pt')"</span>
+<span class="grn">mv</span> yolov8n.pt apps/cv-service/models/
+
+<span class="cmt">## 5. Install Flutter deps</span>
+<span class="grn">cd</span> apps/mobile && flutter pub get && cd ../..
+
+<span class="cmt">## 6. Start infrastructure only (DB, Redis, RabbitMQ, MinIO)</span>
+<span class="grn">docker compose</span> up -d postgres redis rabbitmq minio
+
+<span class="cmt">## 7. Run migrations + seed</span>
+<span class="grn">npx turbo</span> db:migrate
+<span class="grn">npx turbo</span> db:seed -- --env dev
+
+<span class="cmt">## 8. Start all Node services in dev mode (hot reload)</span>
+<span class="grn">npx turbo</span> dev --filter=!mobile --filter=!dashboard
+
+<span class="cmt">## 9. Start dashboard (separate terminal)</span>
+<span class="grn">cd</span> apps/dashboard && npm run dev
+
+<span class="cmt">## 10. Run Flutter app (emulator or device)</span>
+<span class="grn">cd</span> apps/mobile && flutter run
+
+<span class="cmt">## Useful dev URLs</span>
+<span class="bl">http://localhost:3000/api/docs</span>   <span class="cmt"># API Gateway Swagger</span>
+<span class="bl">http://localhost:3001/api/docs</span>   <span class="cmt"># Auth Service Swagger</span>
+<span class="bl">http://localhost:8000/docs</span>       <span class="cmt"># CV Service (FastAPI)</span>
+<span class="bl">http://localhost:4000</span>            <span class="cmt"># Next.js Dashboard</span>
+<span class="bl">http://localhost:9001</span>            <span class="cmt"># MinIO Console</span>
+<span class="bl">http://localhost:15672</span>           <span class="cmt"># RabbitMQ Management UI</span>
+  <div class="code-label">BASH</div></code></pre>
+
+        <div class="section-divider"><span>Testing</span></div>
+        <pre><code><span class="cmt"># Unit tests — all services</span>
+<span class="grn">npx turbo</span> test
+
+<span class="cmt"># Unit tests — single service</span>
+<span class="grn">npx turbo</span> test --filter=parking-service
+
+<span class="cmt"># e2e tests (requires running DB)</span>
+<span class="grn">npx turbo</span> test:e2e
+
+<span class="cmt"># CV service tests (Python)</span>
+<span class="grn">cd</span> apps/cv-service && pytest tests/ -v
+
+<span class="cmt"># Flutter tests</span>
+<span class="grn">cd</span> apps/mobile && flutter test
+
+<span class="cmt"># Coverage report</span>
+<span class="grn">npx turbo</span> test -- --coverage
+  <div class="code-label">BASH</div></code></pre>
+
+        <div class="section-divider"><span>Git Workflow</span></div>
+        <div class="g3">
+            <div class="card">
+                <div class="card-icon">🌿</div>
+                <div class="card-title">Branch Naming</div>
+                <div class="card-desc"><code>feat/cv-night-mode</code> · <code>fix/slot-flicker</code> ·
+                    <code>chore/update-deps</code> — conventional commit prefixes enforced by husky</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">✅</div>
+                <div class="card-title">PR Requirements</div>
+                <div class="card-desc">All CI checks green · min 1 reviewer · no <code>console.log</code> · test
+                    coverage must not decrease · migration reversible</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <div class="card-title">Deploy Pipeline</div>
+                <div class="card-desc">Push to <code>main</code> → GitHub Actions → Docker build → push to registry →
+                    Watchtower auto-pulls on server (MVP) or Helm upgrade (scale)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div
+            style="font-size:14px;font-weight:800;font-family:'League Spartan',sans-serif;color:var(--ink);margin-bottom:8px;">
+            <span style="color:var(--paki);">Paki</span> Developer Reference · v1.0.0</div>
+        Internal Engineering Documentation · Smart Parking Platform · Tanzania<br />
+        NestJS · Python · Flutter · PostgreSQL · Redis · YOLOv8 · Docker
+    </footer>
+
+    <script>
+        const sections = document.querySelectorAll('section[id], div[id="hero"]');
+        const navLinks = document.querySelectorAll('.nl');
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('on'));
+                    const a = document.querySelector(`.nl[href="#${e.target.id}"]`);
+                    if (a) a.classList.add('on');
+                }
+            });
+        }, { threshold: 0.25 });
+        sections.forEach(s => io.observe(s));
+    </script>
+</body>
+
+</html>
